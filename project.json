@@ -1,0 +1,23 @@
+{
+  "overview": "PriceHunt is a price comparison platform for Indian shoppers. Search any product to instantly compare prices across Amazon, Flipkart, and other major Indian retailers — all in one place. Login to save products to your wishlist and track deals.",
+  "features": [
+    "Product search across all major Indian retailers",
+    "Price comparison with lowest price highlighted",
+    "Category and price filters with sort options",
+    "Product detail page with per-retailer price breakdown and Buy links",
+    "Login via Internet Identity",
+    "Authenticated wishlist to save and track products",
+    "Fully responsive for mobile, tablet, and desktop"
+  ],
+  "category": "shopping",
+  "tags": [
+    "price-comparison",
+    "india",
+    "ecommerce",
+    "amazon",
+    "flipkart",
+    "wishlist",
+    "shopping"
+  ],
+  "last_updated": "2026-04-08T17:10:49.190Z"
+}

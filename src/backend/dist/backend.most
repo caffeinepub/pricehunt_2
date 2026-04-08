@@ -1,0 +1,67 @@
+// Version: 1.0.0
+type AvailabilityStatus__1064635265 =
+  {#inStock; #limitedStock; #outOfStock; #unknown};
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type ProductId__442338476 = Nat;
+type ProductId__490034520 = ProductId__442338476;
+type Product__750902660 =
+  {
+    category : Text;
+    description : Text;
+    id : ProductId__442338476;
+    imageUrl : Text;
+    name : Text;
+    rating : Float;
+    retailerPrices : [RetailerPrice__781062623]
+  };
+type RetailerPrice__781062623 =
+  {
+    availability : AvailabilityStatus__1064635265;
+    currency : Text;
+    price : Nat;
+    productUrl : Text;
+    retailerName : Text
+  };
+type UserRole__1054455867 = {#admin; #guest; #user};
+type WishlistItem__150230047 = WishlistItem__653467741;
+type WishlistItem__653467741 =
+  {addedAt : Int; productId : ProductId__490034520};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable var nextProductId : Nat;
+  stable products :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Product__750902660]];
+      var elementIndex : Nat__490723111
+    };
+  stable wishlistStore :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<WishlistItem__150230047>>;
+      var size : Nat__490723111
+    }
+};

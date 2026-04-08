@@ -1,0 +1,69 @@
+type WishlistResult = 
+ variant {
+   err: text;
+   ok;
+ };
+type WishlistItem = 
+ record {
+   addedAt: int;
+   productId: ProductId;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type SearchResult = 
+ record {
+   category: text;
+   id: ProductId;
+   imageUrl: text;
+   name: text;
+   rating: float64;
+   retailerPrices: vec RetailerPrice;
+ };
+type SearchRequest = 
+ record {
+   category: opt text;
+   searchTerm: text;
+ };
+type RetailerPrice = 
+ record {
+   availability: AvailabilityStatus;
+   currency: text;
+   price: nat;
+   productUrl: text;
+   retailerName: text;
+ };
+type ProductId = nat;
+type Product = 
+ record {
+   category: text;
+   description: text;
+   id: ProductId;
+   imageUrl: text;
+   name: text;
+   rating: float64;
+   retailerPrices: vec RetailerPrice;
+ };
+type AvailabilityStatus = 
+ variant {
+   inStock;
+   limitedStock;
+   outOfStock;
+   unknown;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addToWishlist: (productId: ProductId) -> (WishlistResult);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  getCallerUserRole: () -> (UserRole) query;
+  getCategories: () -> (vec text) query;
+  getProduct: (id: ProductId) -> (opt Product) query;
+  getWishlist: () -> (vec WishlistItem) query;
+  isCallerAdmin: () -> (bool) query;
+  isInWishlist: (productId: ProductId) -> (bool) query;
+  removeFromWishlist: (productId: ProductId) -> (WishlistResult);
+  searchProducts: (request: SearchRequest) -> (vec SearchResult) query;
+}
