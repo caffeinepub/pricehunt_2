@@ -1,4 +1,4 @@
-import { j as jsxRuntimeExports } from "./index-B5OdbEmV.js";
+import { j as jsxRuntimeExports } from "./index-CRLfBM6P.js";
 function SkeletonCard() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "product-card", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "skeleton-pulse h-40 w-full mb-3" }),

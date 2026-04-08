@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["assets/Home-ZkFNCUrz.js","assets/LoadingGrid-COM16jn6.js","assets/ProductCard-Z3Qp_Wgh.js","assets/index-DeJ60shW.js","assets/arrow-right-m2dKe0tS.js","assets/Search-DwrX_g1R.js","assets/ProductDetail-Dg9tEIcq.js","assets/skeleton-DlXHwcou.js","assets/Wishlist-BD4tj10S.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./Home-Cww61AT5.js","./LoadingGrid-Bk9hPKTw.js","./ProductCard-MSIvlkgd.js","./index-Msbyt5b5.js","./arrow-right-Ba6EFPhb.js","./Search-D5F3DFb-.js","./ProductDetail-DauTKheS.js","./skeleton-BFmvI_CN.js","./Wishlist-oelPUiJ5.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -19201,26 +19201,34 @@ function checkDCE() {
 var clientExports = client.exports;
 const ReactDOM = /* @__PURE__ */ getDefaultExportFromCjs(clientExports);
 const scriptRel = "modulepreload";
-const assetsURL = function(dep) {
-  return "/" + dep;
+const assetsURL = function(dep, importerUrl) {
+  return new URL(dep, importerUrl).href;
 };
 const seen = {};
 const __vitePreload = function preload2(baseModule, deps, importerUrl) {
   let promise = Promise.resolve();
   if (deps && deps.length > 0) {
-    document.getElementsByTagName("link");
+    const links = document.getElementsByTagName("link");
     const cspNonceMeta = document.querySelector(
       "meta[property=csp-nonce]"
     );
     const cspNonce = (cspNonceMeta == null ? void 0 : cspNonceMeta.nonce) || (cspNonceMeta == null ? void 0 : cspNonceMeta.getAttribute("nonce"));
     promise = Promise.allSettled(
       deps.map((dep) => {
-        dep = assetsURL(dep);
+        dep = assetsURL(dep, importerUrl);
         if (dep in seen) return;
         seen[dep] = true;
         const isCss = dep.endsWith(".css");
         const cssSelector = isCss ? '[rel="stylesheet"]' : "";
-        if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) {
+        const isBaseRelative = !!importerUrl;
+        if (isBaseRelative) {
+          for (let i = links.length - 1; i >= 0; i--) {
+            const link2 = links[i];
+            if (link2.href === dep && (!isCss || link2.rel === "stylesheet")) {
+              return;
+            }
+          }
+        } else if (document.querySelector(`link[href="${dep}"]${cssSelector}`)) {
           return;
         }
         const link = document.createElement("link");
@@ -27956,10 +27964,10 @@ function Layout({ children, showSearch = true }) {
     ] }) }) })
   ] });
 }
-const Home = reactExports.lazy(() => __vitePreload(() => import("./Home-ZkFNCUrz.js"), true ? __vite__mapDeps([0,1,2,3,4]) : void 0));
-const Search = reactExports.lazy(() => __vitePreload(() => import("./Search-DwrX_g1R.js"), true ? __vite__mapDeps([5,1,2,3]) : void 0));
-const ProductDetail = reactExports.lazy(() => __vitePreload(() => import("./ProductDetail-Dg9tEIcq.js"), true ? __vite__mapDeps([6,7,3]) : void 0));
-const Wishlist = reactExports.lazy(() => __vitePreload(() => import("./Wishlist-BD4tj10S.js"), true ? __vite__mapDeps([8,7,2,3,4]) : void 0));
+const Home = reactExports.lazy(() => __vitePreload(() => import("./Home-Cww61AT5.js"), true ? __vite__mapDeps([0,1,2,3,4]) : void 0, import.meta.url));
+const Search = reactExports.lazy(() => __vitePreload(() => import("./Search-D5F3DFb-.js"), true ? __vite__mapDeps([5,1,2,3]) : void 0, import.meta.url));
+const ProductDetail = reactExports.lazy(() => __vitePreload(() => import("./ProductDetail-DauTKheS.js"), true ? __vite__mapDeps([6,7,3]) : void 0, import.meta.url));
+const Wishlist = reactExports.lazy(() => __vitePreload(() => import("./Wishlist-oelPUiJ5.js"), true ? __vite__mapDeps([8,7,2,3,4]) : void 0, import.meta.url));
 function PageShell() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(Layout, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(
     reactExports.Suspense,

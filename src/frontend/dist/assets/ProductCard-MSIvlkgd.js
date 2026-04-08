@@ -1,5 +1,5 @@
-import { h as useAuth, k as useIsInWishlist, l as useAddToWishlist, m as useRemoveFromWishlist, j as jsxRuntimeExports, H as Heart, n as cn, p as ShoppingBag } from "./index-B5OdbEmV.js";
-import { g as getLowestPrice, a as getHighestPrice, f as formatPrice, E as ExternalLink, S as Star } from "./index-DeJ60shW.js";
+import { h as useAuth, k as useIsInWishlist, l as useAddToWishlist, m as useRemoveFromWishlist, j as jsxRuntimeExports, H as Heart, n as cn, p as ShoppingBag } from "./index-CRLfBM6P.js";
+import { g as getLowestPrice, a as getHighestPrice, f as formatPrice, E as ExternalLink, S as Star } from "./index-Msbyt5b5.js";
 function StarRating({ rating }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "product-rating", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx(Star, { className: "w-3 h-3 fill-accent text-accent" }),
