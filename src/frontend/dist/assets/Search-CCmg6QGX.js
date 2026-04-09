@@ -1,15 +1,7 @@
-import { c as createLucideIcon, d as useSearch, u as useNavigate, r as reactExports, e as useCategories, f as useSearchProducts, j as jsxRuntimeExports, S as Search$1, B as Button, X } from "./index-BNJFHAVt.js";
-import { L as LoadingGrid } from "./LoadingGrid-IfJ2jVuM.js";
-import { P as ProductCard } from "./ProductCard-Ci-L37hk.js";
-import { m as motion } from "./index-Dx184KWE.js";
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$1 = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
-const ChevronDown = createLucideIcon("chevron-down", __iconNode$1);
+import { c as createLucideIcon, d as useSearch, u as useNavigate, r as reactExports, e as useCategories, f as useSearchProducts, j as jsxRuntimeExports, m as motion, S as Search$1, B as Button, X } from "./index-C5ujSOpg.js";
+import { C as ChevronDown, L as LoadingGrid } from "./LoadingGrid-1s_SRFBy.js";
+import { P as ProductCard } from "./ProductCard-Ck9kdk4o.js";
+import "./index-ciHoIFg-.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *

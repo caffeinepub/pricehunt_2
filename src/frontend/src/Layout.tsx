@@ -5,6 +5,7 @@ import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { Heart, Menu, Search, ShoppingBag, Sparkles, X } from "lucide-react";
 import { useState } from "react";
 import { LoginButton } from "./components/LoginButton";
+import { UserProfilePanel } from "./components/UserProfilePanel";
 import { useAuth } from "./hooks/useAuth";
 import { useWishlist } from "./hooks/useBackend";
 
@@ -116,10 +117,10 @@ export function Layout({ children, showSearch = true }: LayoutProps) {
                 </Link>
               )}
 
-              {/* Principal ID label */}
+              {/* Principal ID label — hidden on desktop when profile panel is visible */}
               {isAuthenticated && principalId && (
                 <span
-                  className="hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-muted-foreground bg-muted/50 border border-border rounded-md px-2 py-1 max-w-[100px] truncate"
+                  className="hidden sm:inline-flex lg:hidden items-center gap-1 text-[10px] font-mono text-muted-foreground bg-muted/50 border border-border rounded-md px-2 py-1 max-w-[100px] truncate"
                   title={principalId}
                   data-ocid="user-principal-label"
                 >
@@ -168,8 +169,18 @@ export function Layout({ children, showSearch = true }: LayoutProps) {
         </div>
       </header>
 
-      {/* Main */}
-      <main className="flex-1">{children}</main>
+      {/* Body: content + optional right panel */}
+      <div className="flex flex-1 min-h-0">
+        {/* Main content */}
+        <main className="flex-1 min-w-0">{children}</main>
+
+        {/* Profile panel — desktop only, when authenticated */}
+        {isAuthenticated && (
+          <div className="hidden lg:block w-72 flex-shrink-0 px-4 py-6">
+            <UserProfilePanel />
+          </div>
+        )}
+      </div>
 
       {/* Footer */}
       <footer

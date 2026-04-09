@@ -2,6 +2,8 @@ import { Button } from "@/components/ui/button";
 import { useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
+  ChevronDown,
+  ChevronUp,
   Flame,
   Heart,
   IndianRupee,
@@ -11,7 +13,7 @@ import {
   TrendingUp,
   Zap,
 } from "lucide-react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState } from "react";
 import { LoadingGrid } from "../components/LoadingGrid";
 import { LoginButton } from "../components/LoginButton";
@@ -42,13 +44,62 @@ const STATS = [
   },
 ];
 
-const RETAILERS = [
-  { name: "Amazon", color: "oklch(0.72 0.14 55)" },
-  { name: "Flipkart", color: "oklch(0.55 0.18 260)" },
-  { name: "Myntra", color: "oklch(0.55 0.2 330)" },
-  { name: "Croma", color: "oklch(0.52 0.18 152)" },
-  { name: "Meesho", color: "oklch(0.55 0.2 300)" },
-  { name: "Reliance Digital", color: "oklch(0.55 0.22 25)" },
+// First 6 featured retailers always visible
+const RETAILERS_FEATURED = [
+  { name: "Amazon", color: "oklch(0.72 0.14 55)", emoji: "📦" },
+  { name: "Flipkart", color: "oklch(0.55 0.18 260)", emoji: "🛒" },
+  { name: "Myntra", color: "oklch(0.55 0.2 330)", emoji: "👗" },
+  { name: "Croma", color: "oklch(0.52 0.18 152)", emoji: "📱" },
+  { name: "Meesho", color: "oklch(0.55 0.2 300)", emoji: "🛍️" },
+  { name: "Reliance Digital", color: "oklch(0.55 0.22 25)", emoji: "⚡" },
+];
+
+// All additional platforms (shown when expanded)
+const RETAILERS_MORE = [
+  { name: "Tata Cliq", color: "oklch(0.52 0.2 25)", emoji: "🏷️" },
+  { name: "Nykaa", color: "oklch(0.58 0.22 350)", emoji: "💄" },
+  { name: "Ajio", color: "oklch(0.48 0.2 300)", emoji: "👔" },
+  { name: "Snapdeal", color: "oklch(0.62 0.2 30)", emoji: "🔥" },
+  { name: "ShopClues", color: "oklch(0.55 0.18 50)", emoji: "🏪" },
+  { name: "Paytm Mall", color: "oklch(0.48 0.18 210)", emoji: "💰" },
+  { name: "Pepperfry", color: "oklch(0.58 0.18 40)", emoji: "🛋️" },
+  { name: "Urban Ladder", color: "oklch(0.52 0.16 152)", emoji: "🪑" },
+  { name: "BigBasket", color: "oklch(0.52 0.2 130)", emoji: "🥦" },
+  { name: "Blinkit", color: "oklch(0.72 0.2 90)", emoji: "⚡" },
+  { name: "Swiggy Instamart", color: "oklch(0.65 0.2 45)", emoji: "🛵" },
+  { name: "JioMart", color: "oklch(0.52 0.22 25)", emoji: "🛒" },
+  { name: "1mg", color: "oklch(0.52 0.2 152)", emoji: "💊" },
+  { name: "Pharmeasy", color: "oklch(0.48 0.2 210)", emoji: "🏥" },
+  { name: "Netmeds", color: "oklch(0.55 0.18 200)", emoji: "💉" },
+  { name: "Healthkart", color: "oklch(0.55 0.2 152)", emoji: "💪" },
+  { name: "Decathlon", color: "oklch(0.48 0.22 240)", emoji: "⚽" },
+  { name: "FirstCry", color: "oklch(0.62 0.22 350)", emoji: "🍼" },
+  { name: "Babyoye", color: "oklch(0.65 0.18 50)", emoji: "🧸" },
+  { name: "Bewakoof", color: "oklch(0.48 0.2 260)", emoji: "😎" },
+  { name: "Lenskart", color: "oklch(0.52 0.18 210)", emoji: "👓" },
+  { name: "Titan", color: "oklch(0.48 0.18 45)", emoji: "⌚" },
+  { name: "Tanishq", color: "oklch(0.62 0.16 60)", emoji: "💍" },
+  { name: "Malabar Gold", color: "oklch(0.68 0.18 70)", emoji: "🥇" },
+  { name: "Fabindia", color: "oklch(0.55 0.16 50)", emoji: "🪡" },
+  { name: "FabAlley", color: "oklch(0.55 0.22 330)", emoji: "👠" },
+  { name: "W for Woman", color: "oklch(0.52 0.2 310)", emoji: "👒" },
+  { name: "Bata", color: "oklch(0.48 0.18 25)", emoji: "👟" },
+  { name: "Metro Shoes", color: "oklch(0.45 0.16 30)", emoji: "👞" },
+  { name: "Lifestyle", color: "oklch(0.52 0.2 260)", emoji: "🛍️" },
+  { name: "Westside", color: "oklch(0.48 0.18 310)", emoji: "👗" },
+  { name: "Pantaloons", color: "oklch(0.52 0.2 240)", emoji: "👖" },
+  { name: "Max Fashion", color: "oklch(0.52 0.2 200)", emoji: "🧥" },
+  { name: "Puma", color: "oklch(0.45 0.18 30)", emoji: "🐾" },
+  { name: "Nike", color: "oklch(0.3 0.02 260)", emoji: "✔️" },
+  { name: "Adidas", color: "oklch(0.35 0.02 260)", emoji: "🔲" },
+  { name: "Reebok", color: "oklch(0.48 0.2 25)", emoji: "🏃" },
+  { name: "Campus", color: "oklch(0.55 0.2 152)", emoji: "🏅" },
+  { name: "Liberty Shoes", color: "oklch(0.52 0.18 40)", emoji: "🥾" },
+  { name: "Sparx", color: "oklch(0.55 0.22 210)", emoji: "⚡" },
+  { name: "Woodland", color: "oklch(0.45 0.16 80)", emoji: "🌲" },
+  { name: "Boat", color: "oklch(0.48 0.2 260)", emoji: "🎧" },
+  { name: "Noise", color: "oklch(0.52 0.2 300)", emoji: "🔊" },
+  { name: "Vijay Sales", color: "oklch(0.55 0.2 25)", emoji: "📺" },
 ];
 
 const FEATURES = [
@@ -81,6 +132,7 @@ export default function Home() {
   const inputRef = useRef<HTMLInputElement>(null);
   const { data: featured, isLoading } = useFeaturedProducts();
   const { isAuthenticated } = useAuth();
+  const [retailersExpanded, setRetailersExpanded] = useState(false);
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();
@@ -107,7 +159,6 @@ export default function Home() {
             "radial-gradient(ellipse 90% 70% at 50% -5%, oklch(0.52 0.18 152 / 0.22) 0%, transparent 65%), radial-gradient(ellipse 50% 50% at 85% 60%, oklch(0.68 0.16 55 / 0.12) 0%, transparent 60%), oklch(0.11 0.016 260)",
         }}
       >
-        {/* Decorative blobs */}
         <div
           className="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-3xl pointer-events-none"
           style={{
@@ -122,16 +173,13 @@ export default function Home() {
 
         <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.35 }}
             className="text-center max-w-3xl mx-auto"
           >
             {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.1 }}
+            <div
               className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-7 border"
               style={{
                 background: "oklch(0.52 0.18 152 / 0.15)",
@@ -141,7 +189,7 @@ export default function Home() {
             >
               <Flame className="w-3.5 h-3.5" />
               Compare prices across 50+ Indian retailers
-            </motion.div>
+            </div>
 
             {/* Headline */}
             <h1 className="font-display text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight mb-5">
@@ -156,11 +204,8 @@ export default function Home() {
             </p>
 
             {/* Search bar */}
-            <motion.form
+            <form
               onSubmit={handleSearch}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.4 }}
               className="relative max-w-2xl mx-auto"
               data-ocid="hero-search-form"
             >
@@ -206,15 +251,10 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-            </motion.form>
+            </form>
 
             {/* Trending searches */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.35 }}
-              className="flex flex-wrap items-center justify-center gap-2 mt-5"
-            >
+            <div className="flex flex-wrap items-center justify-center gap-2 mt-5">
               <span className="text-xs text-white/40 flex items-center gap-1.5">
                 <TrendingUp className="w-3.5 h-3.5" />
                 Trending:
@@ -235,22 +275,17 @@ export default function Home() {
                   {term}
                 </button>
               ))}
-            </motion.div>
+            </div>
           </motion.div>
 
           {/* Stats strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.4 }}
-            className="flex items-center justify-center gap-8 md:gap-14 mt-14"
-          >
+          <div className="flex items-center justify-center gap-8 md:gap-14 mt-14">
             {STATS.map((stat, i) => (
               <motion.div
                 key={stat.label}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.45 + i * 0.08 }}
+                transition={{ delay: 0.1 + i * 0.06, duration: 0.3 }}
                 className="flex flex-col items-center gap-1 text-center"
               >
                 <div
@@ -271,44 +306,127 @@ export default function Home() {
                 </span>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* Retailers strip */}
       <section className="bg-muted/50 border-b border-border py-4">
         <div className="container mx-auto px-4">
-          <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6">
+          {/* Featured row */}
+          <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
             <span className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">
               Prices from
             </span>
-            {RETAILERS.map((r) => (
+            {RETAILERS_FEATURED.map((r) => (
               <div
                 key={r.name}
                 className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card transition-smooth hover-lift"
               >
-                <div
-                  className="w-2 h-2 rounded-full"
-                  style={{ background: r.color }}
-                />
+                <span className="text-sm leading-none">{r.emoji}</span>
                 <span className="text-xs font-semibold text-foreground">
                   {r.name}
                 </span>
               </div>
             ))}
-            <span className="text-xs text-muted-foreground px-2 py-1 rounded-full bg-muted border border-dashed border-border">
-              + 44 more
-            </span>
+
+            {/* Expand button */}
+            <button
+              type="button"
+              onClick={() => setRetailersExpanded((v) => !v)}
+              className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border border-dashed transition-all duration-200 hover:scale-105 active:scale-95"
+              style={{
+                background: retailersExpanded
+                  ? "oklch(0.52 0.18 152 / 0.15)"
+                  : "transparent",
+                borderColor: retailersExpanded
+                  ? "oklch(0.52 0.18 152 / 0.5)"
+                  : "oklch(0.5 0.02 260 / 0.4)",
+                color: retailersExpanded
+                  ? "oklch(0.72 0.16 152)"
+                  : "oklch(0.6 0.02 260)",
+              }}
+              data-ocid="retailers-expand-btn"
+            >
+              {retailersExpanded ? (
+                <>
+                  <ChevronUp className="w-3.5 h-3.5" />
+                  Show less
+                </>
+              ) : (
+                <>
+                  + {RETAILERS_MORE.length} more
+                  <ChevronDown className="w-3.5 h-3.5" />
+                </>
+              )}
+            </button>
           </div>
+
+          {/* Expanded grid */}
+          <AnimatePresence>
+            {retailersExpanded && (
+              <motion.div
+                key="retailers-expanded"
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="overflow-hidden"
+              >
+                <div className="mt-4 pt-4 border-t border-border">
+                  <p className="text-xs text-muted-foreground font-medium mb-3 text-center">
+                    All {RETAILERS_MORE.length + RETAILERS_FEATURED.length}{" "}
+                    platforms tracked
+                  </p>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {RETAILERS_MORE.map((r, i) => (
+                      <motion.div
+                        key={r.name}
+                        initial={{ opacity: 0, scale: 0.88 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: i * 0.012, duration: 0.18 }}
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card transition-smooth hover-lift cursor-default"
+                        style={{
+                          borderLeftColor: r.color,
+                          borderLeftWidth: "2px",
+                        }}
+                      >
+                        <span className="text-sm leading-none">{r.emoji}</span>
+                        <span className="text-xs font-semibold text-foreground">
+                          {r.name}
+                        </span>
+                      </motion.div>
+                    ))}
+                  </div>
+                  <div className="flex justify-center mt-4">
+                    <button
+                      type="button"
+                      onClick={() => setRetailersExpanded(false)}
+                      className="flex items-center gap-1.5 text-xs font-semibold px-4 py-1.5 rounded-full border transition-all duration-150 hover:scale-105 active:scale-95"
+                      style={{
+                        background: "oklch(0.52 0.18 152 / 0.1)",
+                        borderColor: "oklch(0.52 0.18 152 / 0.35)",
+                        color: "oklch(0.65 0.16 152)",
+                      }}
+                      data-ocid="retailers-collapse-btn"
+                    >
+                      <ChevronUp className="w-3.5 h-3.5" />
+                      Show less
+                    </button>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </section>
 
       {/* Sign-in prompt banner — only for unauthenticated users */}
       {!isAuthenticated && (
         <motion.section
-          initial={{ opacity: 0, y: -8 }}
+          initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.1 }}
+          transition={{ duration: 0.25 }}
           className="relative overflow-hidden border-b border-border"
           style={{
             background:
@@ -316,7 +434,6 @@ export default function Home() {
           }}
           data-ocid="signin-prompt-banner"
         >
-          {/* Subtle glow */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
@@ -362,9 +479,10 @@ export default function Home() {
       <section className="bg-background py-14">
         <div className="container mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.25 }}
             className="flex items-end justify-between mb-8"
           >
             <div>
@@ -406,10 +524,10 @@ export default function Home() {
               {(featured ?? []).map((product, i) => (
                 <motion.div
                   key={product.id}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 12 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ delay: i * 0.07, duration: 0.35 }}
+                  transition={{ delay: i * 0.02, duration: 0.25 }}
                 >
                   <ProductCard
                     product={product}
@@ -450,6 +568,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
+            transition={{ duration: 0.25 }}
             className="text-center mb-10"
           >
             <h2 className="section-title mb-2">Why PriceHunt?</h2>
@@ -462,10 +581,10 @@ export default function Home() {
             {FEATURES.map((feat, i) => (
               <motion.div
                 key={feat.title}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                transition={{ delay: i * 0.05, duration: 0.25 }}
                 className="flex flex-col items-start gap-4 p-6 bg-card rounded-2xl border border-border hover-lift"
               >
                 <div
@@ -490,10 +609,10 @@ export default function Home() {
       <section className="py-12">
         <div className="container mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.3 }}
             className="relative overflow-hidden rounded-2xl px-8 py-10 text-center"
             style={{
               background:

@@ -1,4 +1,12 @@
-import { j as jsxRuntimeExports } from "./index-BNJFHAVt.js";
+import { c as createLucideIcon, j as jsxRuntimeExports } from "./index-C5ujSOpg.js";
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode = [["path", { d: "m6 9 6 6 6-6", key: "qrunsl" }]];
+const ChevronDown = createLucideIcon("chevron-down", __iconNode);
 function SkeletonCard() {
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "product-card", children: [
     /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "skeleton-pulse h-40 w-full mb-3" }),
@@ -12,5 +20,6 @@ function LoadingGrid({ count = 6 }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "card-grid", "data-ocid": "loading-grid", children: Array.from({ length: count }, (_, i) => `sk-${i}`).map((id) => /* @__PURE__ */ jsxRuntimeExports.jsx(SkeletonCard, {}, id)) });
 }
 export {
+  ChevronDown as C,
   LoadingGrid as L
 };

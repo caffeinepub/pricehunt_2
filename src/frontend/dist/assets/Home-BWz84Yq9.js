@@ -1,8 +1,16 @@
-import { c as createLucideIcon, u as useNavigate, r as reactExports, a as useFeaturedProducts, b as useAuth, j as jsxRuntimeExports, S as Search, B as Button, H as Heart, L as LoginButton } from "./index-BNJFHAVt.js";
-import { L as LoadingGrid } from "./LoadingGrid-IfJ2jVuM.js";
-import { F as Flame, P as ProductCard } from "./ProductCard-Ci-L37hk.js";
-import { m as motion } from "./index-Dx184KWE.js";
-import { A as ArrowRight } from "./arrow-right-CgY1B-3L.js";
+import { c as createLucideIcon, u as useNavigate, r as reactExports, a as useFeaturedProducts, b as useAuth, j as jsxRuntimeExports, m as motion, S as Search, B as Button, A as AnimatePresence, H as Heart, L as LoginButton } from "./index-C5ujSOpg.js";
+import { C as ChevronDown, L as LoadingGrid } from "./LoadingGrid-1s_SRFBy.js";
+import { F as Flame, P as ProductCard } from "./ProductCard-Ck9kdk4o.js";
+import { A as ArrowRight } from "./arrow-right-Ca9Y8RBH.js";
+import "./index-ciHoIFg-.js";
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$5 = [["path", { d: "m18 15-6-6-6 6", key: "153udz" }]];
+const ChevronUp = createLucideIcon("chevron-up", __iconNode$5);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -100,13 +108,59 @@ const STATS = [
     label: "Avg. Savings"
   }
 ];
-const RETAILERS = [
-  { name: "Amazon", color: "oklch(0.72 0.14 55)" },
-  { name: "Flipkart", color: "oklch(0.55 0.18 260)" },
-  { name: "Myntra", color: "oklch(0.55 0.2 330)" },
-  { name: "Croma", color: "oklch(0.52 0.18 152)" },
-  { name: "Meesho", color: "oklch(0.55 0.2 300)" },
-  { name: "Reliance Digital", color: "oklch(0.55 0.22 25)" }
+const RETAILERS_FEATURED = [
+  { name: "Amazon", color: "oklch(0.72 0.14 55)", emoji: "📦" },
+  { name: "Flipkart", color: "oklch(0.55 0.18 260)", emoji: "🛒" },
+  { name: "Myntra", color: "oklch(0.55 0.2 330)", emoji: "👗" },
+  { name: "Croma", color: "oklch(0.52 0.18 152)", emoji: "📱" },
+  { name: "Meesho", color: "oklch(0.55 0.2 300)", emoji: "🛍️" },
+  { name: "Reliance Digital", color: "oklch(0.55 0.22 25)", emoji: "⚡" }
+];
+const RETAILERS_MORE = [
+  { name: "Tata Cliq", color: "oklch(0.52 0.2 25)", emoji: "🏷️" },
+  { name: "Nykaa", color: "oklch(0.58 0.22 350)", emoji: "💄" },
+  { name: "Ajio", color: "oklch(0.48 0.2 300)", emoji: "👔" },
+  { name: "Snapdeal", color: "oklch(0.62 0.2 30)", emoji: "🔥" },
+  { name: "ShopClues", color: "oklch(0.55 0.18 50)", emoji: "🏪" },
+  { name: "Paytm Mall", color: "oklch(0.48 0.18 210)", emoji: "💰" },
+  { name: "Pepperfry", color: "oklch(0.58 0.18 40)", emoji: "🛋️" },
+  { name: "Urban Ladder", color: "oklch(0.52 0.16 152)", emoji: "🪑" },
+  { name: "BigBasket", color: "oklch(0.52 0.2 130)", emoji: "🥦" },
+  { name: "Blinkit", color: "oklch(0.72 0.2 90)", emoji: "⚡" },
+  { name: "Swiggy Instamart", color: "oklch(0.65 0.2 45)", emoji: "🛵" },
+  { name: "JioMart", color: "oklch(0.52 0.22 25)", emoji: "🛒" },
+  { name: "1mg", color: "oklch(0.52 0.2 152)", emoji: "💊" },
+  { name: "Pharmeasy", color: "oklch(0.48 0.2 210)", emoji: "🏥" },
+  { name: "Netmeds", color: "oklch(0.55 0.18 200)", emoji: "💉" },
+  { name: "Healthkart", color: "oklch(0.55 0.2 152)", emoji: "💪" },
+  { name: "Decathlon", color: "oklch(0.48 0.22 240)", emoji: "⚽" },
+  { name: "FirstCry", color: "oklch(0.62 0.22 350)", emoji: "🍼" },
+  { name: "Babyoye", color: "oklch(0.65 0.18 50)", emoji: "🧸" },
+  { name: "Bewakoof", color: "oklch(0.48 0.2 260)", emoji: "😎" },
+  { name: "Lenskart", color: "oklch(0.52 0.18 210)", emoji: "👓" },
+  { name: "Titan", color: "oklch(0.48 0.18 45)", emoji: "⌚" },
+  { name: "Tanishq", color: "oklch(0.62 0.16 60)", emoji: "💍" },
+  { name: "Malabar Gold", color: "oklch(0.68 0.18 70)", emoji: "🥇" },
+  { name: "Fabindia", color: "oklch(0.55 0.16 50)", emoji: "🪡" },
+  { name: "FabAlley", color: "oklch(0.55 0.22 330)", emoji: "👠" },
+  { name: "W for Woman", color: "oklch(0.52 0.2 310)", emoji: "👒" },
+  { name: "Bata", color: "oklch(0.48 0.18 25)", emoji: "👟" },
+  { name: "Metro Shoes", color: "oklch(0.45 0.16 30)", emoji: "👞" },
+  { name: "Lifestyle", color: "oklch(0.52 0.2 260)", emoji: "🛍️" },
+  { name: "Westside", color: "oklch(0.48 0.18 310)", emoji: "👗" },
+  { name: "Pantaloons", color: "oklch(0.52 0.2 240)", emoji: "👖" },
+  { name: "Max Fashion", color: "oklch(0.52 0.2 200)", emoji: "🧥" },
+  { name: "Puma", color: "oklch(0.45 0.18 30)", emoji: "🐾" },
+  { name: "Nike", color: "oklch(0.3 0.02 260)", emoji: "✔️" },
+  { name: "Adidas", color: "oklch(0.35 0.02 260)", emoji: "🔲" },
+  { name: "Reebok", color: "oklch(0.48 0.2 25)", emoji: "🏃" },
+  { name: "Campus", color: "oklch(0.55 0.2 152)", emoji: "🏅" },
+  { name: "Liberty Shoes", color: "oklch(0.52 0.18 40)", emoji: "🥾" },
+  { name: "Sparx", color: "oklch(0.55 0.22 210)", emoji: "⚡" },
+  { name: "Woodland", color: "oklch(0.45 0.16 80)", emoji: "🌲" },
+  { name: "Boat", color: "oklch(0.48 0.2 260)", emoji: "🎧" },
+  { name: "Noise", color: "oklch(0.52 0.2 300)", emoji: "🔊" },
+  { name: "Vijay Sales", color: "oklch(0.55 0.2 25)", emoji: "📺" }
 ];
 const FEATURES = [
   {
@@ -134,6 +188,7 @@ function Home() {
   const inputRef = reactExports.useRef(null);
   const { data: featured, isLoading } = useFeaturedProducts();
   const { isAuthenticated } = useAuth();
+  const [retailersExpanded, setRetailersExpanded] = reactExports.useState(false);
   function handleSearch(e) {
     e.preventDefault();
     if (query.trim()) {
@@ -176,17 +231,14 @@ function Home() {
             /* @__PURE__ */ jsxRuntimeExports.jsxs(
               motion.div,
               {
-                initial: { opacity: 0, y: 20 },
+                initial: { opacity: 0, y: 16 },
                 animate: { opacity: 1, y: 0 },
-                transition: { duration: 0.5 },
+                transition: { duration: 0.35 },
                 className: "text-center max-w-3xl mx-auto",
                 children: [
                   /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                    motion.div,
+                    "div",
                     {
-                      initial: { opacity: 0, scale: 0.9 },
-                      animate: { opacity: 1, scale: 1 },
-                      transition: { delay: 0.1 },
                       className: "inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-7 border",
                       style: {
                         background: "oklch(0.52 0.18 152 / 0.15)",
@@ -207,12 +259,9 @@ function Home() {
                   ] }),
                   /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-white/60 text-lg mb-10 max-w-xl mx-auto leading-relaxed font-body", children: "Search any product and compare prices across Amazon, Flipkart, Myntra, Croma, and dozens more — all in one place." }),
                   /* @__PURE__ */ jsxRuntimeExports.jsx(
-                    motion.form,
+                    "form",
                     {
                       onSubmit: handleSearch,
-                      initial: { opacity: 0, y: 10 },
-                      animate: { opacity: 1, y: 0 },
-                      transition: { delay: 0.2, duration: 0.4 },
                       className: "relative max-w-2xl mx-auto",
                       "data-ocid": "hero-search-form",
                       children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
@@ -269,106 +318,161 @@ function Home() {
                       )
                     }
                   ),
-                  /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                    motion.div,
-                    {
-                      initial: { opacity: 0 },
-                      animate: { opacity: 1 },
-                      transition: { delay: 0.35 },
-                      className: "flex flex-wrap items-center justify-center gap-2 mt-5",
-                      children: [
-                        /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xs text-white/40 flex items-center gap-1.5", children: [
-                          /* @__PURE__ */ jsxRuntimeExports.jsx(TrendingUp, { className: "w-3.5 h-3.5" }),
-                          "Trending:"
-                        ] }),
-                        TRENDING_SEARCHES.map((term) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-                          "button",
-                          {
-                            type: "button",
-                            onClick: () => handleTrendingClick(term),
-                            className: "text-xs px-3 py-1 rounded-full border transition-smooth hover:scale-105",
-                            style: {
-                              background: "oklch(1 0 0 / 0.06)",
-                              borderColor: "oklch(1 0 0 / 0.15)",
-                              color: "oklch(1 0 0 / 0.65)"
-                            },
-                            "data-ocid": `trending-${term.replace(/\s+/g, "-").toLowerCase()}`,
-                            children: term
-                          },
-                          term
-                        ))
-                      ]
-                    }
-                  )
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-center gap-2 mt-5", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xs text-white/40 flex items-center gap-1.5", children: [
+                      /* @__PURE__ */ jsxRuntimeExports.jsx(TrendingUp, { className: "w-3.5 h-3.5" }),
+                      "Trending:"
+                    ] }),
+                    TRENDING_SEARCHES.map((term) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "button",
+                      {
+                        type: "button",
+                        onClick: () => handleTrendingClick(term),
+                        className: "text-xs px-3 py-1 rounded-full border transition-smooth hover:scale-105",
+                        style: {
+                          background: "oklch(1 0 0 / 0.06)",
+                          borderColor: "oklch(1 0 0 / 0.15)",
+                          color: "oklch(1 0 0 / 0.65)"
+                        },
+                        "data-ocid": `trending-${term.replace(/\s+/g, "-").toLowerCase()}`,
+                        children: term
+                      },
+                      term
+                    ))
+                  ] })
                 ]
               }
             ),
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center justify-center gap-8 md:gap-14 mt-14", children: STATS.map((stat, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
               motion.div,
               {
-                initial: { opacity: 0, y: 16 },
+                initial: { opacity: 0, y: 8 },
                 animate: { opacity: 1, y: 0 },
-                transition: { delay: 0.4, duration: 0.4 },
-                className: "flex items-center justify-center gap-8 md:gap-14 mt-14",
-                children: STATS.map((stat, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                  motion.div,
-                  {
-                    initial: { opacity: 0, y: 10 },
-                    animate: { opacity: 1, y: 0 },
-                    transition: { delay: 0.45 + i * 0.08 },
-                    className: "flex flex-col items-center gap-1 text-center",
-                    children: [
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(
-                        "div",
-                        {
-                          className: "w-10 h-10 rounded-xl flex items-center justify-center mb-1",
-                          style: {
-                            background: "oklch(1 0 0 / 0.08)",
-                            border: "1px solid oklch(1 0 0 / 0.12)",
-                            color: "oklch(0.72 0.16 152)"
-                          },
-                          children: stat.icon
-                        }
-                      ),
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display font-bold text-xl text-white", children: stat.value }),
-                      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-white/45 font-medium", children: stat.label })
-                    ]
-                  },
-                  stat.label
-                ))
-              }
-            )
+                transition: { delay: 0.1 + i * 0.06, duration: 0.3 },
+                className: "flex flex-col items-center gap-1 text-center",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "div",
+                    {
+                      className: "w-10 h-10 rounded-xl flex items-center justify-center mb-1",
+                      style: {
+                        background: "oklch(1 0 0 / 0.08)",
+                        border: "1px solid oklch(1 0 0 / 0.12)",
+                        color: "oklch(0.72 0.16 152)"
+                      },
+                      children: stat.icon
+                    }
+                  ),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display font-bold text-xl text-white", children: stat.value }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-white/45 font-medium", children: stat.label })
+                ]
+              },
+              stat.label
+            )) })
           ] })
         ]
       }
     ),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "bg-muted/50 border-b border-border py-4", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-center gap-3 md:gap-6", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground font-semibold uppercase tracking-wider", children: "Prices from" }),
-      RETAILERS.map((r) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        "div",
+    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "bg-muted/50 border-b border-border py-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-center gap-3 md:gap-4", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground font-semibold uppercase tracking-wider", children: "Prices from" }),
+        RETAILERS_FEATURED.map((r) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "div",
+          {
+            className: "flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card transition-smooth hover-lift",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm leading-none", children: r.emoji }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs font-semibold text-foreground", children: r.name })
+            ]
+          },
+          r.name
+        )),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "button",
+          {
+            type: "button",
+            onClick: () => setRetailersExpanded((v) => !v),
+            className: "flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border border-dashed transition-all duration-200 hover:scale-105 active:scale-95",
+            style: {
+              background: retailersExpanded ? "oklch(0.52 0.18 152 / 0.15)" : "transparent",
+              borderColor: retailersExpanded ? "oklch(0.52 0.18 152 / 0.5)" : "oklch(0.5 0.02 260 / 0.4)",
+              color: retailersExpanded ? "oklch(0.72 0.16 152)" : "oklch(0.6 0.02 260)"
+            },
+            "data-ocid": "retailers-expand-btn",
+            children: retailersExpanded ? /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronUp, { className: "w-3.5 h-3.5" }),
+              "Show less"
+            ] }) : /* @__PURE__ */ jsxRuntimeExports.jsxs(jsxRuntimeExports.Fragment, { children: [
+              "+ ",
+              RETAILERS_MORE.length,
+              " more",
+              /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronDown, { className: "w-3.5 h-3.5" })
+            ] })
+          }
+        )
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(AnimatePresence, { children: retailersExpanded && /* @__PURE__ */ jsxRuntimeExports.jsx(
+        motion.div,
         {
-          className: "flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card transition-smooth hover-lift",
-          children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "div",
+          initial: { opacity: 0, height: 0 },
+          animate: { opacity: 1, height: "auto" },
+          exit: { opacity: 0, height: 0 },
+          transition: { duration: 0.22, ease: "easeOut" },
+          className: "overflow-hidden",
+          children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-4 pt-4 border-t border-border", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-muted-foreground font-medium mb-3 text-center", children: [
+              "All ",
+              RETAILERS_MORE.length + RETAILERS_FEATURED.length,
+              " ",
+              "platforms tracked"
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex flex-wrap justify-center gap-2", children: RETAILERS_MORE.map((r, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              motion.div,
               {
-                className: "w-2 h-2 rounded-full",
-                style: { background: r.color }
+                initial: { opacity: 0, scale: 0.88 },
+                animate: { opacity: 1, scale: 1 },
+                transition: { delay: i * 0.012, duration: 0.18 },
+                className: "flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card transition-smooth hover-lift cursor-default",
+                style: {
+                  borderLeftColor: r.color,
+                  borderLeftWidth: "2px"
+                },
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-sm leading-none", children: r.emoji }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs font-semibold text-foreground", children: r.name })
+                ]
+              },
+              r.name
+            )) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex justify-center mt-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "button",
+              {
+                type: "button",
+                onClick: () => setRetailersExpanded(false),
+                className: "flex items-center gap-1.5 text-xs font-semibold px-4 py-1.5 rounded-full border transition-all duration-150 hover:scale-105 active:scale-95",
+                style: {
+                  background: "oklch(0.52 0.18 152 / 0.1)",
+                  borderColor: "oklch(0.52 0.18 152 / 0.35)",
+                  color: "oklch(0.65 0.16 152)"
+                },
+                "data-ocid": "retailers-collapse-btn",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(ChevronUp, { className: "w-3.5 h-3.5" }),
+                  "Show less"
+                ]
               }
-            ),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs font-semibold text-foreground", children: r.name })
-          ]
+            ) })
+          ] })
         },
-        r.name
-      )),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground px-2 py-1 rounded-full bg-muted border border-dashed border-border", children: "+ 44 more" })
-    ] }) }) }),
+        "retailers-expanded"
+      ) })
+    ] }) }),
     !isAuthenticated && /* @__PURE__ */ jsxRuntimeExports.jsxs(
       motion.section,
       {
-        initial: { opacity: 0, y: -8 },
+        initial: { opacity: 0, y: -6 },
         animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.4, delay: 0.1 },
+        transition: { duration: 0.25 },
         className: "relative overflow-hidden border-b border-border",
         style: {
           background: "linear-gradient(135deg, oklch(0.52 0.18 152 / 0.1) 0%, oklch(0.68 0.16 55 / 0.06) 100%)"
@@ -419,9 +523,10 @@ function Home() {
       /* @__PURE__ */ jsxRuntimeExports.jsxs(
         motion.div,
         {
-          initial: { opacity: 0, y: 12 },
+          initial: { opacity: 0, y: 10 },
           whileInView: { opacity: 1, y: 0 },
           viewport: { once: true },
+          transition: { duration: 0.25 },
           className: "flex items-end justify-between mb-8",
           children: [
             /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
@@ -460,10 +565,10 @@ function Home() {
       isLoading ? /* @__PURE__ */ jsxRuntimeExports.jsx(LoadingGrid, { count: 6 }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "card-grid", children: (featured ?? []).map((product, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
         motion.div,
         {
-          initial: { opacity: 0, y: 16 },
+          initial: { opacity: 0, y: 12 },
           whileInView: { opacity: 1, y: 0 },
           viewport: { once: true },
-          transition: { delay: i * 0.07, duration: 0.35 },
+          transition: { delay: i * 0.02, duration: 0.25 },
           children: /* @__PURE__ */ jsxRuntimeExports.jsx(
             ProductCard,
             {
@@ -503,6 +608,7 @@ function Home() {
               initial: { opacity: 0 },
               whileInView: { opacity: 1 },
               viewport: { once: true },
+              transition: { duration: 0.25 },
               className: "text-center mb-10",
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "section-title mb-2", children: "Why PriceHunt?" }),
@@ -513,10 +619,10 @@ function Home() {
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-6", children: FEATURES.map((feat, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
             motion.div,
             {
-              initial: { opacity: 0, y: 14 },
+              initial: { opacity: 0, y: 12 },
               whileInView: { opacity: 1, y: 0 },
               viewport: { once: true },
-              transition: { delay: i * 0.1 },
+              transition: { delay: i * 0.05, duration: 0.25 },
               className: "flex flex-col items-start gap-4 p-6 bg-card rounded-2xl border border-border hover-lift",
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -541,10 +647,10 @@ function Home() {
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "py-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
       motion.div,
       {
-        initial: { opacity: 0, scale: 0.97 },
+        initial: { opacity: 0, scale: 0.98 },
         whileInView: { opacity: 1, scale: 1 },
         viewport: { once: true },
-        transition: { duration: 0.4 },
+        transition: { duration: 0.3 },
         className: "relative overflow-hidden rounded-2xl px-8 py-10 text-center",
         style: {
           background: "linear-gradient(135deg, oklch(0.11 0.016 260) 0%, oklch(0.16 0.02 260) 100%)",
