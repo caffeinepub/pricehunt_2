@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import {
   ArrowRight,
   Flame,
+  Heart,
   IndianRupee,
   Search,
   Shield,
@@ -13,7 +14,9 @@ import {
 import { motion } from "motion/react";
 import { useRef, useState } from "react";
 import { LoadingGrid } from "../components/LoadingGrid";
+import { LoginButton } from "../components/LoginButton";
 import { ProductCard } from "../components/ProductCard";
+import { useAuth } from "../hooks/useAuth";
 import { useFeaturedProducts } from "../hooks/useBackend";
 import { formatPrice, getLowestPrice } from "../types";
 
@@ -77,6 +80,7 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const { data: featured, isLoading } = useFeaturedProducts();
+  const { isAuthenticated } = useAuth();
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();
@@ -298,6 +302,61 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Sign-in prompt banner — only for unauthenticated users */}
+      {!isAuthenticated && (
+        <motion.section
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: 0.1 }}
+          className="relative overflow-hidden border-b border-border"
+          style={{
+            background:
+              "linear-gradient(135deg, oklch(0.52 0.18 152 / 0.1) 0%, oklch(0.68 0.16 55 / 0.06) 100%)",
+          }}
+          data-ocid="signin-prompt-banner"
+        >
+          {/* Subtle glow */}
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background:
+                "radial-gradient(ellipse 50% 120% at 0% 50%, oklch(0.52 0.18 152 / 0.08) 0%, transparent 70%)",
+            }}
+          />
+          <div className="container mx-auto px-4 py-4 relative">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div
+                  className="flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.60 0.18 162) 100%)",
+                    boxShadow: "0 2px 10px oklch(0.52 0.18 152 / 0.35)",
+                  }}
+                >
+                  <Heart className="w-4 h-4 text-white" />
+                </div>
+                <div className="min-w-0">
+                  <p className="font-semibold text-foreground text-sm leading-tight">
+                    Sign in to save products &amp; track prices
+                  </p>
+                  <p className="text-muted-foreground text-xs mt-0.5">
+                    Add items to your wishlist and get notified on price drops —
+                    free, no password needed.
+                  </p>
+                </div>
+              </div>
+              <LoginButton
+                variant="prominent"
+                size="sm"
+                showLabel
+                className="flex-shrink-0 font-semibold px-5"
+              />
+            </div>
+          </div>
+        </motion.section>
+      )}
 
       {/* Featured products */}
       <section className="bg-background py-14">

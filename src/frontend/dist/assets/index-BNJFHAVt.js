@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./Home-teVL4OnX.js","./LoadingGrid-ue_F7wKs.js","./ProductCard-BUPCSatg.js","./index-ZFBDMmCJ.js","./arrow-right-FdH5HeXN.js","./Search-CS0bnKCU.js","./ProductDetail-CgkkGLa5.js","./skeleton-v9j4WhdD.js","./Wishlist-DqOi44eE.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./Home-C5n55mZe.js","./LoadingGrid-IfJ2jVuM.js","./ProductCard-Ci-L37hk.js","./index-Dx184KWE.js","./arrow-right-CgY1B-3L.js","./Search-2iHa3JyK.js","./ProductDetail-weqgt36F.js","./skeleton-DupY8F9u.js","./Wishlist-C_MMkRZx.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -27461,14 +27461,23 @@ function LoginButton({
   className
 }) {
   const { isAuthenticated, isLoading, login, logout } = useAuth();
+  const isProminent = variant === "prominent";
+  const buttonVariant = isProminent ? "default" : variant;
+  const prominentStyle = isProminent ? {
+    background: "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.60 0.18 162) 100%)",
+    boxShadow: "0 2px 12px oklch(0.52 0.18 152 / 0.45), 0 0 0 1px oklch(0.52 0.18 152 / 0.2)",
+    border: "none",
+    color: "white"
+  } : void 0;
   if (isLoading) {
     return /* @__PURE__ */ jsxRuntimeExports.jsxs(
       Button,
       {
-        variant,
+        variant: buttonVariant,
         size,
         disabled: true,
         className,
+        style: prominentStyle,
         "data-ocid": "auth-btn-loading",
         children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx(LoaderCircle, { className: "w-4 h-4 animate-spin" }),
@@ -27496,14 +27505,15 @@ function LoginButton({
   return /* @__PURE__ */ jsxRuntimeExports.jsxs(
     Button,
     {
-      variant,
+      variant: buttonVariant,
       size,
       onClick: login,
       className,
+      style: prominentStyle,
       "data-ocid": "auth-btn-login",
       children: [
         /* @__PURE__ */ jsxRuntimeExports.jsx(LogIn, { className: "w-4 h-4" }),
-        showLabel && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-2", children: "Login" })
+        showLabel && /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "ml-2", children: "Sign In" })
       ]
     }
   );
@@ -27947,10 +27957,10 @@ function Layout({ children, showSearch = true }) {
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             LoginButton,
             {
-              variant: "default",
+              variant: "prominent",
               size: "sm",
-              showLabel: false,
-              className: "hidden sm:flex"
+              showLabel: true,
+              className: "hidden sm:flex items-center gap-1.5 font-semibold transition-smooth hover:scale-[1.03]"
             }
           ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -28019,10 +28029,10 @@ function Layout({ children, showSearch = true }) {
     )
   ] });
 }
-const Home = reactExports.lazy(() => __vitePreload(() => import("./Home-teVL4OnX.js"), true ? __vite__mapDeps([0,1,2,3,4]) : void 0, import.meta.url));
-const Search = reactExports.lazy(() => __vitePreload(() => import("./Search-CS0bnKCU.js"), true ? __vite__mapDeps([5,1,2,3]) : void 0, import.meta.url));
-const ProductDetail = reactExports.lazy(() => __vitePreload(() => import("./ProductDetail-CgkkGLa5.js"), true ? __vite__mapDeps([6,7,3]) : void 0, import.meta.url));
-const Wishlist = reactExports.lazy(() => __vitePreload(() => import("./Wishlist-DqOi44eE.js"), true ? __vite__mapDeps([8,7,2,3,4]) : void 0, import.meta.url));
+const Home = reactExports.lazy(() => __vitePreload(() => import("./Home-C5n55mZe.js"), true ? __vite__mapDeps([0,1,2,3,4]) : void 0, import.meta.url));
+const Search = reactExports.lazy(() => __vitePreload(() => import("./Search-2iHa3JyK.js"), true ? __vite__mapDeps([5,1,2,3]) : void 0, import.meta.url));
+const ProductDetail = reactExports.lazy(() => __vitePreload(() => import("./ProductDetail-weqgt36F.js"), true ? __vite__mapDeps([6,7,3]) : void 0, import.meta.url));
+const Wishlist = reactExports.lazy(() => __vitePreload(() => import("./Wishlist-C_MMkRZx.js"), true ? __vite__mapDeps([8,7,2,3,4]) : void 0, import.meta.url));
 function PageShell() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(Layout, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(
     reactExports.Suspense,
@@ -28077,16 +28087,16 @@ ReactDOM.createRoot(document.getElementById("root")).render(
 export {
   Button as B,
   Heart as H,
-  LogIn as L,
+  LoginButton as L,
   Search$1 as S,
   X,
   useFeaturedProducts as a,
-  useSearch as b,
+  useAuth as b,
   createLucideIcon as c,
-  useCategories as d,
-  useSearchProducts as e,
-  useParams as f,
-  useAuth as g,
+  useSearch as d,
+  useCategories as e,
+  useSearchProducts as f,
+  useParams as g,
   useProduct as h,
   useIsInWishlist as i,
   jsxRuntimeExports as j,
@@ -28094,8 +28104,9 @@ export {
   useRemoveFromWishlist as l,
   Badge as m,
   cn as n,
-  useWishlist as o,
-  ShoppingBag as p,
+  LogIn as o,
+  useWishlist as p,
+  ShoppingBag as q,
   reactExports as r,
   useNavigate as u
 };

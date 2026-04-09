@@ -1,7 +1,7 @@
-import { c as createLucideIcon, b as useSearch, u as useNavigate, r as reactExports, d as useCategories, e as useSearchProducts, j as jsxRuntimeExports, S as Search$1, B as Button, X } from "./index-kmUXg3UY.js";
-import { L as LoadingGrid } from "./LoadingGrid-ue_F7wKs.js";
-import { P as ProductCard } from "./ProductCard-BUPCSatg.js";
-import { m as motion } from "./index-ZFBDMmCJ.js";
+import { c as createLucideIcon, d as useSearch, u as useNavigate, r as reactExports, e as useCategories, f as useSearchProducts, j as jsxRuntimeExports, S as Search$1, B as Button, X } from "./index-BNJFHAVt.js";
+import { L as LoadingGrid } from "./LoadingGrid-IfJ2jVuM.js";
+import { P as ProductCard } from "./ProductCard-Ci-L37hk.js";
+import { m as motion } from "./index-Dx184KWE.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *

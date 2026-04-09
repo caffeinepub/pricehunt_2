@@ -1,8 +1,8 @@
-import { c as createLucideIcon, u as useNavigate, r as reactExports, a as useFeaturedProducts, j as jsxRuntimeExports, S as Search, B as Button } from "./index-kmUXg3UY.js";
-import { L as LoadingGrid } from "./LoadingGrid-ue_F7wKs.js";
-import { F as Flame, P as ProductCard } from "./ProductCard-BUPCSatg.js";
-import { m as motion } from "./index-ZFBDMmCJ.js";
-import { A as ArrowRight } from "./arrow-right-FdH5HeXN.js";
+import { c as createLucideIcon, u as useNavigate, r as reactExports, a as useFeaturedProducts, b as useAuth, j as jsxRuntimeExports, S as Search, B as Button, H as Heart, L as LoginButton } from "./index-BNJFHAVt.js";
+import { L as LoadingGrid } from "./LoadingGrid-IfJ2jVuM.js";
+import { F as Flame, P as ProductCard } from "./ProductCard-Ci-L37hk.js";
+import { m as motion } from "./index-Dx184KWE.js";
+import { A as ArrowRight } from "./arrow-right-CgY1B-3L.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -133,6 +133,7 @@ function Home() {
   const [query, setQuery] = reactExports.useState("");
   const inputRef = reactExports.useRef(null);
   const { data: featured, isLoading } = useFeaturedProducts();
+  const { isAuthenticated } = useAuth();
   function handleSearch(e) {
     e.preventDefault();
     if (query.trim()) {
@@ -362,6 +363,58 @@ function Home() {
       )),
       /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground px-2 py-1 rounded-full bg-muted border border-dashed border-border", children: "+ 44 more" })
     ] }) }) }),
+    !isAuthenticated && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      motion.section,
+      {
+        initial: { opacity: 0, y: -8 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.4, delay: 0.1 },
+        className: "relative overflow-hidden border-b border-border",
+        style: {
+          background: "linear-gradient(135deg, oklch(0.52 0.18 152 / 0.1) 0%, oklch(0.68 0.16 55 / 0.06) 100%)"
+        },
+        "data-ocid": "signin-prompt-banner",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "absolute inset-0 pointer-events-none",
+              style: {
+                background: "radial-gradient(ellipse 50% 120% at 0% 50%, oklch(0.52 0.18 152 / 0.08) 0%, transparent 70%)"
+              }
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4 py-4 relative", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col sm:flex-row items-center justify-between gap-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "div",
+                {
+                  className: "flex-shrink-0 w-9 h-9 rounded-xl flex items-center justify-center",
+                  style: {
+                    background: "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.60 0.18 162) 100%)",
+                    boxShadow: "0 2px 10px oklch(0.52 0.18 152 / 0.35)"
+                  },
+                  children: /* @__PURE__ */ jsxRuntimeExports.jsx(Heart, { className: "w-4 h-4 text-white" })
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-w-0", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-semibold text-foreground text-sm leading-tight", children: "Sign in to save products & track prices" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-xs mt-0.5", children: "Add items to your wishlist and get notified on price drops — free, no password needed." })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              LoginButton,
+              {
+                variant: "prominent",
+                size: "sm",
+                showLabel: true,
+                className: "flex-shrink-0 font-semibold px-5"
+              }
+            )
+          ] }) })
+        ]
+      }
+    ),
     /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "bg-background py-14", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4", children: [
       /* @__PURE__ */ jsxRuntimeExports.jsxs(
         motion.div,

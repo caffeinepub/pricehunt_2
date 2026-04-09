@@ -1,6 +1,6 @@
-import { c as createLucideIcon, f as useParams, u as useNavigate, g as useAuth, h as useProduct, i as useIsInWishlist, k as useAddToWishlist, l as useRemoveFromWishlist, j as jsxRuntimeExports, B as Button, m as Badge, H as Heart, n as cn } from "./index-kmUXg3UY.js";
-import { S as Skeleton } from "./skeleton-v9j4WhdD.js";
-import { g as getLowestPrice, m as motion, S as Star, f as formatPrice, E as ExternalLink } from "./index-ZFBDMmCJ.js";
+import { c as createLucideIcon, g as useParams, u as useNavigate, b as useAuth, h as useProduct, i as useIsInWishlist, k as useAddToWishlist, l as useRemoveFromWishlist, j as jsxRuntimeExports, B as Button, m as Badge, H as Heart, n as cn } from "./index-BNJFHAVt.js";
+import { S as Skeleton } from "./skeleton-DupY8F9u.js";
+import { g as getLowestPrice, m as motion, S as Star, f as formatPrice, E as ExternalLink } from "./index-Dx184KWE.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *

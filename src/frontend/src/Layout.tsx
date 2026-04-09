@@ -128,10 +128,10 @@ export function Layout({ children, showSearch = true }: LayoutProps) {
               )}
 
               <LoginButton
-                variant="default"
+                variant="prominent"
                 size="sm"
-                showLabel={false}
-                className="hidden sm:flex"
+                showLabel
+                className="hidden sm:flex items-center gap-1.5 font-semibold transition-smooth hover:scale-[1.03]"
               />
 
               {/* Mobile menu toggle */}

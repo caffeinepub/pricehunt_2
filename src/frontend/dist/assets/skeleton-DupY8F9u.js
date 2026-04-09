@@ -1,4 +1,4 @@
-import { j as jsxRuntimeExports, n as cn } from "./index-kmUXg3UY.js";
+import { j as jsxRuntimeExports, n as cn } from "./index-BNJFHAVt.js";
 function Skeleton({ className, ...props }) {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(
     "div",
