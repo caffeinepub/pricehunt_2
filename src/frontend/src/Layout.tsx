@@ -1,5 +1,13 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
 import { Heart, Menu, Search, ShoppingBag, Sparkles, X } from "lucide-react";
@@ -12,6 +20,17 @@ import { useWishlist } from "./hooks/useBackend";
 interface LayoutProps {
   children: React.ReactNode;
   showSearch?: boolean;
+}
+
+// Helpers inlined (same logic as UserProfilePanel)
+function getInitials(principalId: string): string {
+  const chars = principalId.replace(/[^a-zA-Z0-9]/g, "");
+  return (chars.slice(0, 2) ?? "U").toUpperCase();
+}
+
+function truncatePrincipal(id: string): string {
+  if (id.length <= 20) return id;
+  return `${id.slice(0, 10)}...${id.slice(-6)}`;
 }
 
 function CompactSearchBar() {
@@ -42,6 +61,134 @@ function CompactSearchBar() {
         />
       </div>
     </form>
+  );
+}
+
+function ProfileDropdown() {
+  const { principalId, logout } = useAuth();
+  const { data: wishlist } = useWishlist(true);
+  const wishlistCount = wishlist?.length ?? 0;
+  const initials = principalId ? getInitials(principalId) : "U";
+  const navigate = useNavigate();
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          aria-label="Open profile menu"
+          data-ocid="header-profile-trigger"
+          className="flex items-center justify-center w-8 h-8 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 transition-smooth hover:scale-105"
+          style={{
+            background:
+              "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.48 0.17 165) 50%, oklch(0.56 0.19 142) 100%)",
+            boxShadow:
+              "0 0 0 2px oklch(0.52 0.18 152 / 0.3), 0 2px 10px oklch(0.52 0.18 152 / 0.4)",
+          }}
+        >
+          <span className="text-white font-display font-bold text-xs select-none leading-none">
+            {initials}
+          </span>
+        </button>
+      </DropdownMenuTrigger>
+
+      <DropdownMenuContent
+        align="end"
+        sideOffset={8}
+        className="w-60 p-1.5 rounded-xl border-border/60"
+        style={{
+          background:
+            "linear-gradient(160deg, oklch(0.99 0.003 260 / 0.97) 0%, oklch(0.97 0.007 152 / 0.96) 100%)",
+          boxShadow:
+            "0 0 28px oklch(0.52 0.18 152 / 0.16), 0 8px 24px oklch(0 0 0 / 0.12)",
+          backdropFilter: "blur(16px)",
+        }}
+        data-ocid="profile-dropdown-content"
+      >
+        {/* Header: avatar + principal */}
+        <div
+          className="flex items-center gap-3 px-3 py-3 mb-1 rounded-lg"
+          style={{
+            background:
+              "radial-gradient(ellipse 100% 80% at 50% 0%, oklch(0.52 0.18 152 / 0.1) 0%, transparent 75%)",
+          }}
+        >
+          <div
+            className="w-9 h-9 rounded-full flex items-center justify-center text-white font-display font-bold text-sm flex-shrink-0 select-none"
+            style={{
+              background:
+                "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.48 0.17 165) 50%, oklch(0.56 0.19 142) 100%)",
+              boxShadow: "0 2px 8px oklch(0.52 0.18 152 / 0.4)",
+            }}
+          >
+            {initials}
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground leading-none mb-1">
+              Principal ID
+            </p>
+            <p
+              className="font-mono text-xs text-foreground truncate"
+              title={principalId ?? undefined}
+            >
+              {principalId ? truncatePrincipal(principalId) : "—"}
+            </p>
+          </div>
+        </div>
+
+        <DropdownMenuSeparator className="my-1" />
+
+        {/* Wishlist */}
+        <DropdownMenuItem
+          className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg cursor-pointer text-sm font-medium transition-smooth focus:bg-primary/8"
+          onSelect={() => navigate({ to: "/wishlist" })}
+          data-ocid="profile-dropdown-wishlist"
+        >
+          <Heart
+            className="w-4 h-4 flex-shrink-0"
+            style={{ color: "oklch(0.52 0.18 152)" }}
+          />
+          <span className="flex-1">My Wishlist</span>
+          {wishlistCount > 0 && (
+            <Badge
+              className="text-[10px] h-4 px-1.5 text-white"
+              style={{
+                background:
+                  "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.65 0.19 145) 100%)",
+              }}
+            >
+              {wishlistCount}
+            </Badge>
+          )}
+        </DropdownMenuItem>
+
+        <DropdownMenuSeparator className="my-1" />
+
+        {/* Sign Out */}
+        <DropdownMenuItem
+          variant="destructive"
+          className="flex items-center gap-2.5 px-3 py-2.5 rounded-lg cursor-pointer text-sm font-semibold transition-smooth"
+          onSelect={logout}
+          data-ocid="profile-dropdown-signout"
+        >
+          <svg
+            className="w-4 h-4 flex-shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={2}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          <span>Sign Out</span>
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
@@ -117,23 +264,29 @@ export function Layout({ children, showSearch = true }: LayoutProps) {
                 </Link>
               )}
 
-              {/* Principal ID label — hidden on desktop when profile panel is visible */}
-              {isAuthenticated && principalId && (
-                <span
-                  className="hidden sm:inline-flex lg:hidden items-center gap-1 text-[10px] font-mono text-muted-foreground bg-muted/50 border border-border rounded-md px-2 py-1 max-w-[100px] truncate"
-                  title={principalId}
-                  data-ocid="user-principal-label"
-                >
-                  {principalId.slice(0, 8)}…
-                </span>
+              {/* Profile avatar dropdown — shown when authenticated (all screen sizes) */}
+              {isAuthenticated ? (
+                <ProfileDropdown />
+              ) : (
+                <>
+                  {/* Principal ID label — hidden on desktop when profile panel is visible */}
+                  {principalId && (
+                    <span
+                      className="hidden sm:inline-flex lg:hidden items-center gap-1 text-[10px] font-mono text-muted-foreground bg-muted/50 border border-border rounded-md px-2 py-1 max-w-[100px] truncate"
+                      title={principalId}
+                      data-ocid="user-principal-label"
+                    >
+                      {principalId.slice(0, 8)}…
+                    </span>
+                  )}
+                  <LoginButton
+                    variant="prominent"
+                    size="sm"
+                    showLabel
+                    className="hidden sm:flex items-center gap-1.5 font-semibold transition-smooth hover:scale-[1.03]"
+                  />
+                </>
               )}
-
-              <LoginButton
-                variant="prominent"
-                size="sm"
-                showLabel
-                className="hidden sm:flex items-center gap-1.5 font-semibold transition-smooth hover:scale-[1.03]"
-              />
 
               {/* Mobile menu toggle */}
               <Button
@@ -160,8 +313,8 @@ export function Layout({ children, showSearch = true }: LayoutProps) {
             </div>
           )}
 
-          {/* Mobile dropdown */}
-          {menuOpen && (
+          {/* Mobile dropdown — only show login when not authenticated */}
+          {menuOpen && !isAuthenticated && (
             <div className="sm:hidden pb-4 border-t border-border mt-2 pt-3 flex flex-col gap-2">
               <LoginButton variant="default" showLabel />
             </div>

@@ -1162,6 +1162,9 @@ video {
 .w-6 {
   width: 1.5rem;
 }
+.w-60 {
+  width: 15rem;
+}
 .w-64 {
   width: 16rem;
 }
@@ -3108,6 +3111,10 @@ video {
 
 .focus-visible\:ring-destructive\/20:focus-visible {
   --tw-ring-color: oklch(var(--destructive) / 0.2);
+}
+
+.focus-visible\:ring-primary\/60:focus-visible {
+  --tw-ring-color: oklch(var(--primary) / 0.6);
 }
 
 .focus-visible\:ring-ring:focus-visible {
