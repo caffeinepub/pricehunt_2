@@ -2,15 +2,15 @@
 
 ## Direction
 
-Search-first price comparison dashboard — fast, transparent product discovery with emerald lowest-price callouts, warm amber savings badges, and direct retailer comparison in a clean SaaS interface. Mobile-first responsive design optimized for quick browsing and informed purchasing.
+Premium search-first price comparison dashboard — fast, transparent product discovery with emerald lowest-price callouts, warm amber savings badges with gradient depth, and elevated card treatments creating visual hierarchy. Refined SaaS aesthetic with selective gradient accents and sophisticated hover states.
 
 ## Tone
 
-Bold minimalist with sharp typographic hierarchy, inspired by financial dashboards and SaaS tools (Linear, Vercel aesthetic) but purpose-built for instant price clarity and value discovery across Indian e-commerce platforms.
+Bold, premium minimalist — inspired by Stripe and Linear's visual craftsmanship. Sharp typographic hierarchy, intentional micro-interactions, selective gradients (not overload), refined shadows for depth. Every element earns its visual weight.
 
 ## Differentiation
 
-Large hero search bar dominates homepage; lowest price highlighted with emerald primary and bold typography; savings percentage warm accent badges communicate value instantly; product cards left-bordered in emerald; direct "Buy on [Retailer]" links eliminate friction; login-only wishlist preserves open browsing.
+Elevated product cards with refined shadows and hover scale effects; gradient accents on price badges and CTAs (emerald-to-amber) create visual sophistication; hero search section features subtle gradient backdrop (primary-to-accent); savings badges sport gradient borders for premium feel; retailer comparison rows lift on hover with left accent stripe; all micro-interactions orchestrated via smooth transitions — polish over motion overload.
 
 ## Color Palette
 
@@ -36,19 +36,20 @@ Large hero search bar dominates homepage; lowest price highlighted with emerald 
 
 ## Elevation & Depth
 
-Minimal shadows (sm/md only); clarity via layered backgrounds (card > muted sections) and sharp 1px borders; product cards have crisp `border-l-4 border-primary` left accent for visual price rank.
+Refined shadow hierarchy: `shadow-elevated` (0 8px 24px) on hover states, `shadow-accent` (primary-tinted) on price badges; product cards lift via `shadow-elevated` on hover with soft border-primary tint; gradient accents (subtle: `from-primary/5 to-accent/5`) on hero search section and filter backgrounds; 1–2px borders with intentional transparency for layered visual depth.
 
 ## Structural Zones
 
-| Zone      | Background           | Border              | Notes                           |
-|-----------|----------------------|---------------------|---------------------------------|
-| Header    | bg-background        | border-b            | Logo, search, auth button, wishlist icon |
-| Hero      | bg-background        | —                   | Large centered search input, category pills below |
-| Content   | bg-background        | —                   | Alternating bg-card / bg-muted/10 for rhythm |
-| Product Card | bg-card            | border-l-4 border-primary | Left emerald stripe, image + name + price + "compare" CTA |
-| Comparison | bg-secondary/5      | border-t            | Retailer rows with logo, price, availability, "Buy on X" link |
-| Sidebar   | bg-background        | border-r            | Filter categories, price range, rating (optional MVP v2) |
-| Footer    | bg-muted/30          | border-t            | Minimal trust badges, links |
+| Zone      | Background           | Border              | Treatment |
+|-----------|----------------------|---------------------|----|
+| Header    | bg-background        | border-b            | Crisp divider, auth gradient-button |
+| Hero      | gradient-primary-subtle | border-primary/10  | Gradient-tinted backdrop, large search input |
+| Content   | bg-background        | —                   | Alternating bg-card / bg-muted/10 with layered depth |
+| Product Card | bg-card + shadow-elevated | border-l-4 border-primary | Hover lifts, border-primary/30 blend on hover |
+| Savings Badge | gradient bg-accent/20 | border-accent/30   | Gradient fill, border, premium feel |
+| Comparison | bg-secondary/5 hover-primary | border-t          | Retailer rows gain left-accent-stripe on hover |
+| Filter Pills | bg-muted hover-primary | border-primary/30 | Active state: gradient-to-r from-primary |
+| Wishlist Icon | accent color         | —                   | Smooth color transition on state change |
 
 ## Spacing & Rhythm
 
@@ -56,33 +57,37 @@ Section gaps 3rem–4rem; card grouping 1.5rem–2rem (grid gap-4); micro-spacin
 
 ## Component Patterns
 
-- **Search bar (hero)**: Large rounded-lg, emerald ring on focus, placeholder "Search product names...", button "Search" or icon-based
-- **Product card**: Compact, left-bordered emerald stripe, thumbnail image + name + rating (stars) + price range (mono font) + retailer count badge in amber
-- **Price badges**: Emerald for lowest, warm amber for savings %, grey for alternatives
-- **Retailer comparison**: Minimal bordered rows, retailer logo (square 6px) + name + price (mono) + availability + "Buy on [X]" button in primary
-- **Filter pills**: Rounded-full, hover highlight, toggle via accent color, category/rating/price range options
-- **Auth**: "Login" button in header, rounded-lg primary color, links to Internet Identity
-- **Wishlist**: Heart icon in header with count badge in red/accent, accessible only after login
+- **Search bar (hero)**: Large rounded-lg on gradient backdrop, emerald ring on focus, gradient-to-r CTAs, placeholder "Search product names...", "Search" button gradient-from-primary
+- **Product card**: Hover `shadow-elevated`, left-bordered emerald (4px), thumbnail + name + rating (stars) + price range (mono, bold) + retailer count badge in gradient amber
+- **Price badges**: Emerald bold text on gradient fill `from-primary/20 to-primary/10` with `border-accent/30`; savings % in warm amber gradient
+- **Retailer comparison**: Minimal bordered rows with `hover:border-l-2 border-l-primary/50` and `bg-secondary/20` on hover
+- **Filter pills**: Rounded-full, hover `border-primary/30`, active state gradient `from-primary to-primary/80`
+- **Auth**: Gradient button `from-primary to-primary/90` with `hover:shadow-elevated hover:scale-105`
+- **Wishlist**: Heart icon with smooth color transition, count badge in accent red
 
 ## Motion
 
-- Entrance: Results cards fade-in with 150ms stagger; fade-in and slide-up animations on load
-- Hover: Product cards lift via `shadow-sm`; comparison rows lighten `bg-secondary/20 transition-smooth`; buttons darken via opacity
-- Search: Instant re-render, no transition delay
-- Decorative: None; motion serves UX clarity only
+- Entrance: Results cards fade-in with 150ms stagger; hero search fades in on load
+- Hover: Product cards lift via `shadow-elevated` on hover; auth buttons scale `hover:scale-105` for tactile feedback; comparison rows gain left-accent-stripe smoothly
+- Search: Instant re-render with fade-in animation (no delay)
+- Interactive: Wishlist heart morphs smoothly between empty/filled states; filter pills gradient-transition on active
+- Decorative: Floating animation on accent highlights (optional, subtle) — `animate-float` 3s infinite on price highlights
 
 ## Constraints
 
-- No gradients on CTA buttons—solid emerald or warm amber, high contrast
-- Emerald primary reserved for lowest price, primary actions, and left card accents only
-- Card borders max 1px; left accent stripe on product cards exactly 4px emerald, non-negotiable
-- Font scale strict: display/body/mono categories only; no intermediate weights
-- Light theme default; dark mode toggle available but secondary
-- Search bar must be most prominent element on homepage (hero scale)
-- Login required for wishlist; browsing/comparing open to all users
+- Gradient accents on emerald-to-amber axis only — no purple, pink, or rainbow blends
+- Emerald primary reserved for lowest price, primary actions, left card accents, filter active states
+- Warm amber accent for savings %, badges, highlights — never for primary CTAs
+- Card left border exactly 4px emerald, non-negotiable signature detail
+- Shadow hierarchy strict: `shadow-elevated` for hover lifts, `shadow-accent` for price emphasis; no glow effects
+- Gradients on CTAs, badges, and backgrounds only — never on text (except `.price-highlight-accent` utility)
+- Filter pills active state gradient `from-primary to-primary/80` for depth
+- Hero search backdrop subtle gradient `from-primary/5 via-background to-accent/5` — premium but not aggressive
+- Auth button hover: `scale-105` + `shadow-elevated` for microinteraction feedback
+- Light theme default; dark mode inherits gradient logic via CSS variable swaps
 
 ## Signature Detail
 
-Bold emerald left stripe on price-leading product cards creates instant visual hierarchy; warm amber savings badges signal value without shouting; together they make price comparison feel premium, trustworthy, and India-market-optimized. Large hero search bar removes friction and emphasizes search-first discovery.
+Elevated product cards with `shadow-elevated` on hover; gradient-backed savings badges (`from-accent/20 to-accent/10 border-accent/30`) signal value with refinement; hero search on subtle gradient backdrop (`from-primary/5 to-accent/5`) anchors the search-first experience; auth button scales on hover for micro-interaction delight. Emerald-to-amber gradient accents throughout create a cohesive premium aesthetic — India-market-optimized price comparison that feels luxury SaaS.
 
 

@@ -1,6 +1,15 @@
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Search, ShieldCheck, TrendingUp, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  Flame,
+  IndianRupee,
+  Search,
+  Shield,
+  Store,
+  TrendingUp,
+  Zap,
+} from "lucide-react";
 import { motion } from "motion/react";
 import { useRef, useState } from "react";
 import { LoadingGrid } from "../components/LoadingGrid";
@@ -12,17 +21,55 @@ const TRENDING_SEARCHES = [
   "Sony WH-1000XM5",
   "iPhone 15 Pro",
   "Samsung Galaxy S24",
-  "Instant Pot",
   "Nike Air Max",
+  "Instant Pot",
 ];
 
-const RETAILER_LOGOS = [
-  { name: "Amazon", icon: "🛒" },
-  { name: "Flipkart", icon: "⭐" },
-  { name: "Myntra", icon: "👗" },
-  { name: "Croma", icon: "🔧" },
-  { name: "Meesho", icon: "🎁" },
-  { name: "Reliance Digital", icon: "📱" },
+const STATS = [
+  { icon: <Store className="w-5 h-5" />, value: "50+", label: "Retailers" },
+  {
+    icon: <IndianRupee className="w-5 h-5" />,
+    value: "10M+",
+    label: "Products",
+  },
+  {
+    icon: <TrendingUp className="w-5 h-5" />,
+    value: "40%",
+    label: "Avg. Savings",
+  },
+];
+
+const RETAILERS = [
+  { name: "Amazon", color: "oklch(0.72 0.14 55)" },
+  { name: "Flipkart", color: "oklch(0.55 0.18 260)" },
+  { name: "Myntra", color: "oklch(0.55 0.2 330)" },
+  { name: "Croma", color: "oklch(0.52 0.18 152)" },
+  { name: "Meesho", color: "oklch(0.55 0.2 300)" },
+  { name: "Reliance Digital", color: "oklch(0.55 0.22 25)" },
+];
+
+const FEATURES = [
+  {
+    icon: <Zap className="w-6 h-6" />,
+    iconBg:
+      "linear-gradient(135deg, oklch(0.75 0.16 95) 0%, oklch(0.72 0.14 55) 100%)",
+    title: "Real-time prices",
+    desc: "Live prices from all major Indian e-commerce platforms updated every hour.",
+  },
+  {
+    icon: <TrendingUp className="w-6 h-6" />,
+    iconBg:
+      "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.58 0.2 162) 100%)",
+    title: "Maximum savings",
+    desc: "We highlight the best deal automatically so you always buy at the lowest price.",
+  },
+  {
+    icon: <Shield className="w-6 h-6" />,
+    iconBg:
+      "linear-gradient(135deg, oklch(0.55 0.18 260) 0%, oklch(0.52 0.16 240) 100%)",
+    title: "Trusted & secure",
+    desc: "Login with Internet Identity — no passwords, no personal data stored on servers.",
+  },
 ];
 
 export default function Home() {
@@ -49,60 +96,122 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* Hero */}
-      <section className="bg-card border-b border-border">
-        <div className="container mx-auto px-4 py-16 md:py-24">
+      <section
+        className="relative overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(ellipse 90% 70% at 50% -5%, oklch(0.52 0.18 152 / 0.22) 0%, transparent 65%), radial-gradient(ellipse 50% 50% at 85% 60%, oklch(0.68 0.16 55 / 0.12) 0%, transparent 60%), oklch(0.11 0.016 260)",
+        }}
+      >
+        {/* Decorative blobs */}
+        <div
+          className="absolute top-0 left-1/4 w-96 h-96 rounded-full blur-3xl pointer-events-none"
+          style={{
+            background: "oklch(0.52 0.18 152 / 0.12)",
+            transform: "translate(-50%, -50%)",
+          }}
+        />
+        <div
+          className="absolute bottom-0 right-1/4 w-64 h-64 rounded-full blur-3xl pointer-events-none"
+          style={{ background: "oklch(0.68 0.16 55 / 0.1)" }}
+        />
+
+        <div className="container mx-auto px-4 py-16 md:py-24 relative z-10">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.5 }}
             className="text-center max-w-3xl mx-auto"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-6 border border-primary/20">
-              <Zap className="w-3.5 h-3.5" />
-              Compare prices across 20+ Indian retailers
-            </div>
-            <h1 className="hero-title mb-4">
-              Find the <span className="text-primary">best price</span>
+            {/* Badge */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1 }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold mb-7 border"
+              style={{
+                background: "oklch(0.52 0.18 152 / 0.15)",
+                borderColor: "oklch(0.52 0.18 152 / 0.3)",
+                color: "oklch(0.72 0.16 152)",
+              }}
+            >
+              <Flame className="w-3.5 h-3.5" />
+              Compare prices across 50+ Indian retailers
+            </motion.div>
+
+            {/* Headline */}
+            <h1 className="font-display text-4xl md:text-6xl font-bold tracking-tight text-white leading-tight mb-5">
+              Find the <span className="gradient-text">best price</span>
               <br />
               on anything, instantly
             </h1>
-            <p className="font-body text-muted-foreground text-lg mb-8 max-w-xl mx-auto leading-relaxed">
-              Search any product and instantly compare prices across Amazon,
-              Flipkart, Myntra, Croma, and more.
+
+            <p className="text-white/60 text-lg mb-10 max-w-xl mx-auto leading-relaxed font-body">
+              Search any product and compare prices across Amazon, Flipkart,
+              Myntra, Croma, and dozens more — all in one place.
             </p>
 
             {/* Search bar */}
-            <form
+            <motion.form
               onSubmit={handleSearch}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.4 }}
               className="relative max-w-2xl mx-auto"
               data-ocid="hero-search-form"
             >
-              <div className="flex items-center bg-background border-2 border-border rounded-xl shadow-md focus-within:border-primary transition-smooth overflow-hidden">
-                <Search className="w-5 h-5 text-muted-foreground ml-4 flex-shrink-0" />
+              <div
+                className="flex items-center rounded-2xl overflow-hidden transition-smooth"
+                style={{
+                  background: "oklch(1 0 0 / 0.08)",
+                  border: "1px solid oklch(1 0 0 / 0.15)",
+                  backdropFilter: "blur(12px)",
+                  boxShadow:
+                    "0 8px 40px oklch(0 0 0 / 0.3), 0 0 0 1px oklch(1 0 0 / 0.05)",
+                }}
+              >
+                <Search
+                  className="w-5 h-5 ml-5 flex-shrink-0"
+                  style={{ color: "oklch(1 0 0 / 0.5)" }}
+                />
                 <input
                   ref={inputRef}
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search for headphones, mobiles, shoes..."
-                  className="search-input-hero flex-1 bg-transparent border-none outline-none px-4 py-4 text-foreground"
+                  className="search-input-hero flex-1 bg-transparent border-none outline-none px-4 py-4 text-white placeholder-white/40"
                   data-ocid="hero-search-input"
                 />
-                <Button
-                  type="submit"
-                  className="m-2 px-6 py-2.5 rounded-lg"
-                  disabled={!query.trim()}
-                  data-ocid="hero-search-submit"
-                >
-                  Search
-                  <ArrowRight className="w-4 h-4 ml-1.5" />
-                </Button>
+                <div className="p-2">
+                  <Button
+                    type="submit"
+                    disabled={!query.trim()}
+                    className="px-6 py-2.5 rounded-xl font-semibold text-sm"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.62 0.18 162) 100%)",
+                      color: "white",
+                      boxShadow: "0 2px 12px oklch(0.52 0.18 152 / 0.5)",
+                      border: "none",
+                    }}
+                    data-ocid="hero-search-submit"
+                  >
+                    Search
+                    <ArrowRight className="w-4 h-4 ml-1.5" />
+                  </Button>
+                </div>
               </div>
-            </form>
+            </motion.form>
 
             {/* Trending searches */}
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-5">
-              <span className="text-xs text-muted-foreground flex items-center gap-1.5">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.35 }}
+              className="flex flex-wrap items-center justify-center gap-2 mt-5"
+            >
+              <span className="text-xs text-white/40 flex items-center gap-1.5">
                 <TrendingUp className="w-3.5 h-3.5" />
                 Trending:
               </span>
@@ -111,43 +220,107 @@ export default function Home() {
                   key={term}
                   type="button"
                   onClick={() => handleTrendingClick(term)}
-                  className="filter-pill text-xs hover:bg-primary/10 hover:border-primary/40 hover:text-primary"
+                  className="text-xs px-3 py-1 rounded-full border transition-smooth hover:scale-105"
+                  style={{
+                    background: "oklch(1 0 0 / 0.06)",
+                    borderColor: "oklch(1 0 0 / 0.15)",
+                    color: "oklch(1 0 0 / 0.65)",
+                  }}
                   data-ocid={`trending-${term.replace(/\s+/g, "-").toLowerCase()}`}
                 >
                   {term}
                 </button>
               ))}
-            </div>
+            </motion.div>
+          </motion.div>
+
+          {/* Stats strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4, duration: 0.4 }}
+            className="flex items-center justify-center gap-8 md:gap-14 mt-14"
+          >
+            {STATS.map((stat, i) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45 + i * 0.08 }}
+                className="flex flex-col items-center gap-1 text-center"
+              >
+                <div
+                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-1"
+                  style={{
+                    background: "oklch(1 0 0 / 0.08)",
+                    border: "1px solid oklch(1 0 0 / 0.12)",
+                    color: "oklch(0.72 0.16 152)",
+                  }}
+                >
+                  {stat.icon}
+                </div>
+                <span className="font-display font-bold text-xl text-white">
+                  {stat.value}
+                </span>
+                <span className="text-xs text-white/45 font-medium">
+                  {stat.label}
+                </span>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
       </section>
 
       {/* Retailers strip */}
-      <section className="bg-muted/30 border-b border-border py-5">
+      <section className="bg-muted/50 border-b border-border py-4">
         <div className="container mx-auto px-4">
-          <div className="flex flex-wrap items-center justify-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-3 md:gap-6">
             <span className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">
-              Comparing prices on
+              Prices from
             </span>
-            {RETAILER_LOGOS.map((r) => (
+            {RETAILERS.map((r) => (
               <div
                 key={r.name}
-                className="flex items-center gap-1.5 text-sm font-semibold text-foreground"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-border bg-card transition-smooth hover-lift"
               >
-                <span className="text-base">{r.icon}</span>
-                {r.name}
+                <div
+                  className="w-2 h-2 rounded-full"
+                  style={{ background: r.color }}
+                />
+                <span className="text-xs font-semibold text-foreground">
+                  {r.name}
+                </span>
               </div>
             ))}
-            <span className="text-xs text-muted-foreground">+ many more</span>
+            <span className="text-xs text-muted-foreground px-2 py-1 rounded-full bg-muted border border-dashed border-border">
+              + 44 more
+            </span>
           </div>
         </div>
       </section>
 
       {/* Featured products */}
-      <section className="bg-background py-12">
+      <section className="bg-background py-14">
         <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between mb-6">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex items-end justify-between mb-8"
+          >
             <div>
+              <div className="flex items-center gap-2 mb-2">
+                <div
+                  className="w-1 h-6 rounded-full"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, oklch(0.52 0.18 152) 0%, oklch(0.68 0.16 55) 100%)",
+                  }}
+                />
+                <span className="text-xs font-bold uppercase tracking-widest text-primary">
+                  Hot deals
+                </span>
+              </div>
               <h2 className="section-title">Popular right now</h2>
               <p className="text-muted-foreground text-sm mt-1">
                 Top products with the best deals today
@@ -159,12 +332,13 @@ export default function Home() {
               onClick={() =>
                 navigate({ to: "/search", search: { q: "", category: "" } })
               }
+              className="hidden sm:flex items-center gap-1.5 hover:border-primary/50 hover:text-primary transition-smooth"
               data-ocid="view-all-products-btn"
             >
               View all
-              <ArrowRight className="w-3.5 h-3.5 ml-1" />
+              <ArrowRight className="w-3.5 h-3.5" />
             </Button>
-          </div>
+          </motion.div>
 
           {isLoading ? (
             <LoadingGrid count={6} />
@@ -173,7 +347,7 @@ export default function Home() {
               {(featured ?? []).map((product, i) => (
                 <motion.div
                   key={product.id}
-                  initial={{ opacity: 0, y: 12 }}
+                  initial={{ opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.07, duration: 0.35 }}
@@ -181,53 +355,125 @@ export default function Home() {
                   <ProductCard
                     product={product}
                     onClick={() => handleProductClick(product.id)}
+                    isLowestPrice={i === 0}
                   />
                 </motion.div>
               ))}
             </div>
           )}
+
+          <div className="flex justify-center mt-8 sm:hidden">
+            <Button
+              variant="outline"
+              onClick={() =>
+                navigate({ to: "/search", search: { q: "", category: "" } })
+              }
+              className="w-full max-w-xs"
+              data-ocid="view-all-mobile-btn"
+            >
+              View all products
+              <ArrowRight className="w-3.5 h-3.5 ml-1" />
+            </Button>
+          </div>
         </div>
       </section>
 
-      {/* Value props */}
-      <section className="bg-muted/30 border-t border-border py-12">
+      {/* Features */}
+      <section
+        className="py-14 border-t border-border"
+        style={{
+          background:
+            "linear-gradient(180deg, oklch(0.96 0.008 260) 0%, oklch(0.98 0.005 260) 100%)",
+        }}
+      >
         <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-center mb-10"
+          >
+            <h2 className="section-title mb-2">Why PriceHunt?</h2>
+            <p className="text-muted-foreground text-sm max-w-md mx-auto">
+              The smartest way to shop online in India.
+            </p>
+          </motion.div>
+
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {[
-              {
-                icon: <Zap className="w-6 h-6 text-primary" />,
-                title: "Real-time prices",
-                desc: "Live prices from all major Indian e-commerce platforms in one search.",
-              },
-              {
-                icon: <TrendingUp className="w-6 h-6 text-primary" />,
-                title: "Maximum savings",
-                desc: "We highlight the best deal so you always buy at the lowest price.",
-              },
-              {
-                icon: <ShieldCheck className="w-6 h-6 text-primary" />,
-                title: "Trusted & secure",
-                desc: "Login with Internet Identity — no passwords, no personal data stored.",
-              },
-            ].map((feat, i) => (
+            {FEATURES.map((feat, i) => (
               <motion.div
                 key={feat.title}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="flex flex-col items-start gap-3 p-5 bg-card rounded-lg border border-border"
+                className="flex flex-col items-start gap-4 p-6 bg-card rounded-2xl border border-border hover-lift"
               >
-                <div className="p-2.5 rounded-lg bg-primary/10">
+                <div
+                  className="p-3 rounded-xl text-white"
+                  style={{ background: feat.iconBg }}
+                >
                   {feat.icon}
                 </div>
-                <h3 className="subsection-title">{feat.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed">
-                  {feat.desc}
-                </p>
+                <div>
+                  <h3 className="subsection-title mb-1.5">{feat.title}</h3>
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {feat.desc}
+                  </p>
+                </div>
               </motion.div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="py-12">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.97 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.4 }}
+            className="relative overflow-hidden rounded-2xl px-8 py-10 text-center"
+            style={{
+              background:
+                "linear-gradient(135deg, oklch(0.11 0.016 260) 0%, oklch(0.16 0.02 260) 100%)",
+              border: "1px solid oklch(1 0 0 / 0.08)",
+            }}
+          >
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(ellipse 60% 80% at 50% 50%, oklch(0.52 0.18 152 / 0.12) 0%, transparent 70%)",
+              }}
+            />
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-3 relative">
+              Start saving money today
+            </h2>
+            <p className="text-white/55 text-sm mb-6 relative max-w-md mx-auto">
+              Search any product and instantly find the best price across all
+              major Indian platforms.
+            </p>
+            <Button
+              onClick={() => {
+                inputRef.current?.focus();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
+              className="relative text-white font-semibold px-8 py-3 rounded-xl"
+              style={{
+                background:
+                  "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.68 0.16 55) 100%)",
+                boxShadow: "0 4px 20px oklch(0.52 0.18 152 / 0.4)",
+                border: "none",
+              }}
+              data-ocid="cta-start-search-btn"
+            >
+              Search now
+              <ArrowRight className="w-4 h-4 ml-1.5" />
+            </Button>
+          </motion.div>
         </div>
       </section>
     </div>

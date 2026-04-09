@@ -1,4 +1,4 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./Home-Cww61AT5.js","./LoadingGrid-Bk9hPKTw.js","./ProductCard-MSIvlkgd.js","./index-Msbyt5b5.js","./arrow-right-Ba6EFPhb.js","./Search-D5F3DFb-.js","./ProductDetail-DauTKheS.js","./skeleton-BFmvI_CN.js","./Wishlist-oelPUiJ5.js"])))=>i.map(i=>d[i]);
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./Home-teVL4OnX.js","./LoadingGrid-ue_F7wKs.js","./ProductCard-BUPCSatg.js","./index-ZFBDMmCJ.js","./arrow-right-FdH5HeXN.js","./Search-CS0bnKCU.js","./ProductDetail-CgkkGLa5.js","./skeleton-v9j4WhdD.js","./Wishlist-DqOi44eE.js"])))=>i.map(i=>d[i]);
 var __defProp = Object.defineProperty;
 var __typeError = (msg) => {
   throw TypeError(msg);
@@ -27329,7 +27329,7 @@ const createLucideIcon = (iconName, iconNode) => {
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$7 = [
+const __iconNode$8 = [
   [
     "path",
     {
@@ -27338,15 +27338,27 @@ const __iconNode$7 = [
     }
   ]
 ];
-const Heart = createLucideIcon("heart", __iconNode$7);
+const Heart = createLucideIcon("heart", __iconNode$8);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
  * This source code is licensed under the ISC license.
  * See the LICENSE file in the root directory of this source tree.
  */
-const __iconNode$6 = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]];
-const LoaderCircle = createLucideIcon("loader-circle", __iconNode$6);
+const __iconNode$7 = [["path", { d: "M21 12a9 9 0 1 1-6.219-8.56", key: "13zald" }]];
+const LoaderCircle = createLucideIcon("loader-circle", __iconNode$7);
+/**
+ * @license lucide-react v0.511.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */
+const __iconNode$6 = [
+  ["path", { d: "m10 17 5-5-5-5", key: "1bsop3" }],
+  ["path", { d: "M15 12H3", key: "6jk70r" }],
+  ["path", { d: "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4", key: "u53s6r" }]
+];
+const LogIn = createLucideIcon("log-in", __iconNode$6);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -27354,11 +27366,11 @@ const LoaderCircle = createLucideIcon("loader-circle", __iconNode$6);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$5 = [
-  ["path", { d: "m10 17 5-5-5-5", key: "1bsop3" }],
-  ["path", { d: "M15 12H3", key: "6jk70r" }],
-  ["path", { d: "M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4", key: "u53s6r" }]
+  ["path", { d: "m16 17 5-5-5-5", key: "1bji2h" }],
+  ["path", { d: "M21 12H9", key: "dn1m92" }],
+  ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
 ];
-const LogIn = createLucideIcon("log-in", __iconNode$5);
+const LogOut = createLucideIcon("log-out", __iconNode$5);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -27366,11 +27378,11 @@ const LogIn = createLucideIcon("log-in", __iconNode$5);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$4 = [
-  ["path", { d: "m16 17 5-5-5-5", key: "1bji2h" }],
-  ["path", { d: "M21 12H9", key: "dn1m92" }],
-  ["path", { d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4", key: "1uf3rs" }]
+  ["path", { d: "M4 12h16", key: "1lakjw" }],
+  ["path", { d: "M4 18h16", key: "19g7jn" }],
+  ["path", { d: "M4 6h16", key: "1o0s65" }]
 ];
-const LogOut = createLucideIcon("log-out", __iconNode$4);
+const Menu = createLucideIcon("menu", __iconNode$4);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -27378,11 +27390,10 @@ const LogOut = createLucideIcon("log-out", __iconNode$4);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$3 = [
-  ["path", { d: "M4 12h16", key: "1lakjw" }],
-  ["path", { d: "M4 18h16", key: "19g7jn" }],
-  ["path", { d: "M4 6h16", key: "1o0s65" }]
+  ["path", { d: "m21 21-4.34-4.34", key: "14j7rj" }],
+  ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
 ];
-const Menu = createLucideIcon("menu", __iconNode$3);
+const Search$1 = createLucideIcon("search", __iconNode$3);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -27390,10 +27401,11 @@ const Menu = createLucideIcon("menu", __iconNode$3);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$2 = [
-  ["path", { d: "m21 21-4.34-4.34", key: "14j7rj" }],
-  ["circle", { cx: "11", cy: "11", r: "8", key: "4ej97u" }]
+  ["path", { d: "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z", key: "hou9p0" }],
+  ["path", { d: "M3 6h18", key: "d0wm0j" }],
+  ["path", { d: "M16 10a4 4 0 0 1-8 0", key: "1ltviw" }]
 ];
-const Search$1 = createLucideIcon("search", __iconNode$2);
+const ShoppingBag = createLucideIcon("shopping-bag", __iconNode$2);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -27401,11 +27413,19 @@ const Search$1 = createLucideIcon("search", __iconNode$2);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$1 = [
-  ["path", { d: "M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z", key: "hou9p0" }],
-  ["path", { d: "M3 6h18", key: "d0wm0j" }],
-  ["path", { d: "M16 10a4 4 0 0 1-8 0", key: "1ltviw" }]
+  [
+    "path",
+    {
+      d: "M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z",
+      key: "4pj2yx"
+    }
+  ],
+  ["path", { d: "M20 3v4", key: "1olli1" }],
+  ["path", { d: "M22 5h-4", key: "1gvqau" }],
+  ["path", { d: "M4 17v2", key: "vumght" }],
+  ["path", { d: "M5 18H3", key: "zchphs" }]
 ];
-const ShoppingBag = createLucideIcon("shopping-bag", __iconNode$1);
+const Sparkles = createLucideIcon("sparkles", __iconNode$1);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -27845,8 +27865,8 @@ function CompactSearchBar() {
           {
             value: query,
             onChange: (e) => setQuery(e.target.value),
-            placeholder: "Search products across Amazon, Flipkart...",
-            className: "pl-9 h-9 text-sm bg-muted/30 border-border focus:bg-background",
+            placeholder: "Search products across Amazon, Flipkart, Croma...",
+            className: "pl-9 h-9 text-sm bg-muted/30 border-border focus:bg-background focus:border-primary/50 transition-smooth rounded-lg",
             "data-ocid": "header-search-input"
           }
         )
@@ -27862,8 +27882,8 @@ function Layout({ children, showSearch = true }) {
   const location2 = useLocation();
   const isHome = location2.pathname === "/";
   return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-h-screen flex flex-col bg-background", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("header", { className: "sticky top-0 z-40 bg-card border-b border-border shadow-xs", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-4 h-14", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx("header", { className: "sticky top-0 z-40 bg-card/95 backdrop-blur-md border-b border-border header-glow", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-4 h-15 py-2.5", children: [
         /* @__PURE__ */ jsxRuntimeExports.jsxs(
           Link,
           {
@@ -27871,27 +27891,40 @@ function Layout({ children, showSearch = true }) {
             className: "flex items-center gap-2 flex-shrink-0 group",
             "data-ocid": "header-logo",
             children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-7 h-7 rounded-md bg-primary flex items-center justify-center transition-smooth group-hover:scale-105", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ShoppingBag, { className: "w-4 h-4 text-primary-foreground" }) }),
-              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display text-lg font-bold text-foreground tracking-tight", children: "PriceHunt" })
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "div",
+                {
+                  className: "w-8 h-8 rounded-lg flex items-center justify-center transition-smooth group-hover:scale-105 group-hover:shadow-accent",
+                  style: {
+                    background: "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.58 0.19 142) 100%)",
+                    boxShadow: "0 2px 10px oklch(0.52 0.18 152 / 0.35)"
+                  },
+                  children: /* @__PURE__ */ jsxRuntimeExports.jsx(ShoppingBag, { className: "w-4 h-4 text-white" })
+                }
+              ),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display text-lg font-bold tracking-tight gradient-text-primary", children: "PriceHunt" })
             ]
           }
         ),
         showSearch && !isHome && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex-1 hidden sm:flex", children: /* @__PURE__ */ jsxRuntimeExports.jsx(CompactSearchBar, {}) }),
         /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex-1 sm:hidden" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-1.5", children: [
           isAuthenticated && /* @__PURE__ */ jsxRuntimeExports.jsx(Link, { to: "/wishlist", "data-ocid": "header-wishlist-btn", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
             Button,
             {
               variant: "ghost",
               size: "icon",
-              className: "relative",
+              className: "relative rounded-lg hover:bg-primary/10 transition-smooth",
               "aria-label": "Wishlist",
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(Heart, { className: "w-5 h-5" }),
                 wishlistCount > 0 && /* @__PURE__ */ jsxRuntimeExports.jsx(
                   Badge,
                   {
-                    className: "absolute -top-1 -right-1 h-4 w-4 p-0 text-[9px] flex items-center justify-center bg-primary text-primary-foreground",
+                    className: "absolute -top-0.5 -right-0.5 h-4 w-4 p-0 text-[9px] flex items-center justify-center text-white",
+                    style: {
+                      background: "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.68 0.16 55) 100%)"
+                    },
                     "data-ocid": "wishlist-badge",
                     children: wishlistCount
                   }
@@ -27902,7 +27935,7 @@ function Layout({ children, showSearch = true }) {
           isAuthenticated && principalId && /* @__PURE__ */ jsxRuntimeExports.jsxs(
             "span",
             {
-              className: "hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-muted-foreground bg-muted/50 border border-border rounded px-2 py-1 max-w-[100px] truncate",
+              className: "hidden sm:inline-flex items-center gap-1 text-[10px] font-mono text-muted-foreground bg-muted/50 border border-border rounded-md px-2 py-1 max-w-[100px] truncate",
               title: principalId,
               "data-ocid": "user-principal-label",
               children: [
@@ -27925,7 +27958,7 @@ function Layout({ children, showSearch = true }) {
             {
               variant: "ghost",
               size: "icon",
-              className: "sm:hidden",
+              className: "sm:hidden rounded-lg",
               onClick: () => setMenuOpen((v) => !v),
               "aria-label": "Toggle menu",
               "data-ocid": "mobile-menu-toggle",
@@ -27938,36 +27971,58 @@ function Layout({ children, showSearch = true }) {
       menuOpen && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "sm:hidden pb-4 border-t border-border mt-2 pt-3 flex flex-col gap-2", children: /* @__PURE__ */ jsxRuntimeExports.jsx(LoginButton, { variant: "default", showLabel: true }) })
     ] }) }),
     /* @__PURE__ */ jsxRuntimeExports.jsx("main", { className: "flex-1", children }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("footer", { className: "bg-card border-t border-border mt-auto", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4 py-6", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-5 h-5 rounded bg-primary flex items-center justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(ShoppingBag, { className: "w-3 h-3 text-primary-foreground" }) }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "font-display font-semibold text-foreground", children: "PriceHunt" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "·" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: "Compare prices across all major Indian retailers" })
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center gap-4 text-xs", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
-        "© ",
-        (/* @__PURE__ */ new Date()).getFullYear(),
-        ". Built with love using",
-        " ",
-        /* @__PURE__ */ jsxRuntimeExports.jsx(
-          "a",
-          {
-            href: `https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(window.location.hostname)}`,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            className: "text-primary hover:underline",
-            children: "caffeine.ai"
-          }
-        )
-      ] }) })
-    ] }) }) })
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "footer",
+      {
+        className: "border-t border-border mt-auto",
+        style: {
+          background: "linear-gradient(180deg, oklch(0.97 0.006 260) 0%, oklch(0.95 0.008 260) 100%)"
+        },
+        children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4 py-8", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col sm:flex-row items-center justify-between gap-4", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "div",
+              {
+                className: "w-7 h-7 rounded-lg flex items-center justify-center",
+                style: {
+                  background: "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.58 0.19 142) 100%)"
+                },
+                children: /* @__PURE__ */ jsxRuntimeExports.jsx(ShoppingBag, { className: "w-3.5 h-3.5 text-white" })
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-display font-bold text-foreground text-sm gradient-text-primary", children: "PriceHunt" }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-xs", children: "Compare prices across all major Indian retailers" })
+            ] })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-2 text-xs text-muted-foreground", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(Sparkles, { className: "w-3 h-3 text-primary" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { children: [
+              "© ",
+              (/* @__PURE__ */ new Date()).getFullYear(),
+              ". Built with love using",
+              " ",
+              /* @__PURE__ */ jsxRuntimeExports.jsx(
+                "a",
+                {
+                  href: `https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(window.location.hostname)}`,
+                  target: "_blank",
+                  rel: "noopener noreferrer",
+                  className: "text-primary hover:underline font-medium",
+                  children: "caffeine.ai"
+                }
+              )
+            ] })
+          ] })
+        ] }) })
+      }
+    )
   ] });
 }
-const Home = reactExports.lazy(() => __vitePreload(() => import("./Home-Cww61AT5.js"), true ? __vite__mapDeps([0,1,2,3,4]) : void 0, import.meta.url));
-const Search = reactExports.lazy(() => __vitePreload(() => import("./Search-D5F3DFb-.js"), true ? __vite__mapDeps([5,1,2,3]) : void 0, import.meta.url));
-const ProductDetail = reactExports.lazy(() => __vitePreload(() => import("./ProductDetail-DauTKheS.js"), true ? __vite__mapDeps([6,7,3]) : void 0, import.meta.url));
-const Wishlist = reactExports.lazy(() => __vitePreload(() => import("./Wishlist-oelPUiJ5.js"), true ? __vite__mapDeps([8,7,2,3,4]) : void 0, import.meta.url));
+const Home = reactExports.lazy(() => __vitePreload(() => import("./Home-teVL4OnX.js"), true ? __vite__mapDeps([0,1,2,3,4]) : void 0, import.meta.url));
+const Search = reactExports.lazy(() => __vitePreload(() => import("./Search-CS0bnKCU.js"), true ? __vite__mapDeps([5,1,2,3]) : void 0, import.meta.url));
+const ProductDetail = reactExports.lazy(() => __vitePreload(() => import("./ProductDetail-CgkkGLa5.js"), true ? __vite__mapDeps([6,7,3]) : void 0, import.meta.url));
+const Wishlist = reactExports.lazy(() => __vitePreload(() => import("./Wishlist-DqOi44eE.js"), true ? __vite__mapDeps([8,7,2,3,4]) : void 0, import.meta.url));
 function PageShell() {
   return /* @__PURE__ */ jsxRuntimeExports.jsx(Layout, { children: /* @__PURE__ */ jsxRuntimeExports.jsx(
     reactExports.Suspense,
@@ -28030,14 +28085,14 @@ export {
   createLucideIcon as c,
   useCategories as d,
   useSearchProducts as e,
-  Badge as f,
-  useParams as g,
-  useAuth as h,
-  useProduct as i,
+  useParams as f,
+  useAuth as g,
+  useProduct as h,
+  useIsInWishlist as i,
   jsxRuntimeExports as j,
-  useIsInWishlist as k,
-  useAddToWishlist as l,
-  useRemoveFromWishlist as m,
+  useAddToWishlist as k,
+  useRemoveFromWishlist as l,
+  Badge as m,
   cn as n,
   useWishlist as o,
   ShoppingBag as p,

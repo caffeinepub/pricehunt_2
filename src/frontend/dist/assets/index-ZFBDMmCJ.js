@@ -1,25 +1,4 @@
-import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports, u as useNavigate, a as useFeaturedProducts, S as Search, B as Button } from "./index-CRLfBM6P.js";
-import { L as LoadingGrid } from "./LoadingGrid-Bk9hPKTw.js";
-import { P as ProductCard } from "./ProductCard-MSIvlkgd.js";
-import { A as ArrowRight } from "./arrow-right-Ba6EFPhb.js";
-import "./index-Msbyt5b5.js";
-/**
- * @license lucide-react v0.511.0 - ISC
- *
- * This source code is licensed under the ISC license.
- * See the LICENSE file in the root directory of this source tree.
- */
-const __iconNode$2 = [
-  [
-    "path",
-    {
-      d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
-      key: "oel41y"
-    }
-  ],
-  ["path", { d: "m9 12 2 2 4-4", key: "dzmm74" }]
-];
-const ShieldCheck = createLucideIcon("shield-check", __iconNode$2);
+import { c as createLucideIcon, r as reactExports, j as jsxRuntimeExports } from "./index-kmUXg3UY.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -27,10 +6,11 @@ const ShieldCheck = createLucideIcon("shield-check", __iconNode$2);
  * See the LICENSE file in the root directory of this source tree.
  */
 const __iconNode$1 = [
-  ["path", { d: "M16 7h6v6", key: "box55l" }],
-  ["path", { d: "m22 7-8.5 8.5-5-5L2 17", key: "1t1m79" }]
+  ["path", { d: "M15 3h6v6", key: "1q9fwt" }],
+  ["path", { d: "M10 14 21 3", key: "gplh6r" }],
+  ["path", { d: "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6", key: "a6xqqp" }]
 ];
-const TrendingUp = createLucideIcon("trending-up", __iconNode$1);
+const ExternalLink = createLucideIcon("external-link", __iconNode$1);
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -41,12 +21,12 @@ const __iconNode = [
   [
     "path",
     {
-      d: "M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z",
-      key: "1xq2db"
+      d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z",
+      key: "r04s7s"
     }
   ]
 ];
-const Zap = createLucideIcon("zap", __iconNode);
+const Star = createLucideIcon("star", __iconNode);
 const LayoutGroupContext = reactExports.createContext({});
 function useConstant(init) {
   const ref = reactExports.useRef(null);
@@ -7886,201 +7866,32 @@ const featureBundle = {
   ...layout
 };
 const motion = /* @__PURE__ */ createMotionProxy(featureBundle, createDomVisualElement);
-const TRENDING_SEARCHES = [
-  "Sony WH-1000XM5",
-  "iPhone 15 Pro",
-  "Samsung Galaxy S24",
-  "Instant Pot",
-  "Nike Air Max"
-];
-const RETAILER_LOGOS = [
-  { name: "Amazon", icon: "🛒" },
-  { name: "Flipkart", icon: "⭐" },
-  { name: "Myntra", icon: "👗" },
-  { name: "Croma", icon: "🔧" },
-  { name: "Meesho", icon: "🎁" },
-  { name: "Reliance Digital", icon: "📱" }
-];
-function Home() {
-  const navigate = useNavigate();
-  const [query, setQuery] = reactExports.useState("");
-  const inputRef = reactExports.useRef(null);
-  const { data: featured, isLoading } = useFeaturedProducts();
-  function handleSearch(e) {
-    e.preventDefault();
-    if (query.trim()) {
-      navigate({ to: "/search", search: { q: query.trim(), category: "" } });
-    }
-  }
-  function handleTrendingClick(term) {
-    navigate({ to: "/search", search: { q: term, category: "" } });
-  }
-  function handleProductClick(id2) {
-    navigate({ to: "/product/$id", params: { id: id2 } });
-  }
-  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "bg-card border-b border-border", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4 py-16 md:py-24", children: /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      motion.div,
-      {
-        initial: { opacity: 0, y: 16 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.4 },
-        className: "text-center max-w-3xl mx-auto",
-        children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-6 border border-primary/20", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx(Zap, { className: "w-3.5 h-3.5" }),
-            "Compare prices across 20+ Indian retailers"
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "hero-title mb-4", children: [
-            "Find the ",
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-primary", children: "best price" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("br", {}),
-            "on anything, instantly"
-          ] }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-body text-muted-foreground text-lg mb-8 max-w-xl mx-auto leading-relaxed", children: "Search any product and instantly compare prices across Amazon, Flipkart, Myntra, Croma, and more." }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx(
-            "form",
-            {
-              onSubmit: handleSearch,
-              className: "relative max-w-2xl mx-auto",
-              "data-ocid": "hero-search-form",
-              children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center bg-background border-2 border-border rounded-xl shadow-md focus-within:border-primary transition-smooth overflow-hidden", children: [
-                /* @__PURE__ */ jsxRuntimeExports.jsx(Search, { className: "w-5 h-5 text-muted-foreground ml-4 flex-shrink-0" }),
-                /* @__PURE__ */ jsxRuntimeExports.jsx(
-                  "input",
-                  {
-                    ref: inputRef,
-                    type: "search",
-                    value: query,
-                    onChange: (e) => setQuery(e.target.value),
-                    placeholder: "Search for headphones, mobiles, shoes...",
-                    className: "search-input-hero flex-1 bg-transparent border-none outline-none px-4 py-4 text-foreground",
-                    "data-ocid": "hero-search-input"
-                  }
-                ),
-                /* @__PURE__ */ jsxRuntimeExports.jsxs(
-                  Button,
-                  {
-                    type: "submit",
-                    className: "m-2 px-6 py-2.5 rounded-lg",
-                    disabled: !query.trim(),
-                    "data-ocid": "hero-search-submit",
-                    children: [
-                      "Search",
-                      /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "w-4 h-4 ml-1.5" })
-                    ]
-                  }
-                )
-              ] })
-            }
-          ),
-          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-center gap-2 mt-5", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xs text-muted-foreground flex items-center gap-1.5", children: [
-              /* @__PURE__ */ jsxRuntimeExports.jsx(TrendingUp, { className: "w-3.5 h-3.5" }),
-              "Trending:"
-            ] }),
-            TRENDING_SEARCHES.map((term) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-              "button",
-              {
-                type: "button",
-                onClick: () => handleTrendingClick(term),
-                className: "filter-pill text-xs hover:bg-primary/10 hover:border-primary/40 hover:text-primary",
-                "data-ocid": `trending-${term.replace(/\s+/g, "-").toLowerCase()}`,
-                children: term
-              },
-              term
-            ))
-          ] })
-        ]
-      }
-    ) }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "bg-muted/30 border-b border-border py-5", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-wrap items-center justify-center gap-6", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground font-semibold uppercase tracking-wider", children: "Comparing prices on" }),
-      RETAILER_LOGOS.map((r) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-        "div",
-        {
-          className: "flex items-center gap-1.5 text-sm font-semibold text-foreground",
-          children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-base", children: r.icon }),
-            r.name
-          ]
-        },
-        r.name
-      )),
-      /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xs text-muted-foreground", children: "+ many more" })
-    ] }) }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "bg-background py-12", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4", children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between mb-6", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "section-title", children: "Popular right now" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm mt-1", children: "Top products with the best deals today" })
-        ] }),
-        /* @__PURE__ */ jsxRuntimeExports.jsxs(
-          Button,
-          {
-            variant: "outline",
-            size: "sm",
-            onClick: () => navigate({ to: "/search", search: { q: "", category: "" } }),
-            "data-ocid": "view-all-products-btn",
-            children: [
-              "View all",
-              /* @__PURE__ */ jsxRuntimeExports.jsx(ArrowRight, { className: "w-3.5 h-3.5 ml-1" })
-            ]
-          }
-        )
-      ] }),
-      isLoading ? /* @__PURE__ */ jsxRuntimeExports.jsx(LoadingGrid, { count: 6 }) : /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "card-grid", children: (featured ?? []).map((product, i) => /* @__PURE__ */ jsxRuntimeExports.jsx(
-        motion.div,
-        {
-          initial: { opacity: 0, y: 12 },
-          whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true },
-          transition: { delay: i * 0.07, duration: 0.35 },
-          children: /* @__PURE__ */ jsxRuntimeExports.jsx(
-            ProductCard,
-            {
-              product,
-              onClick: () => handleProductClick(product.id)
-            }
-          )
-        },
-        product.id
-      )) })
-    ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx("section", { className: "bg-muted/30 border-t border-border py-12", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-6", children: [
-      {
-        icon: /* @__PURE__ */ jsxRuntimeExports.jsx(Zap, { className: "w-6 h-6 text-primary" }),
-        title: "Real-time prices",
-        desc: "Live prices from all major Indian e-commerce platforms in one search."
-      },
-      {
-        icon: /* @__PURE__ */ jsxRuntimeExports.jsx(TrendingUp, { className: "w-6 h-6 text-primary" }),
-        title: "Maximum savings",
-        desc: "We highlight the best deal so you always buy at the lowest price."
-      },
-      {
-        icon: /* @__PURE__ */ jsxRuntimeExports.jsx(ShieldCheck, { className: "w-6 h-6 text-primary" }),
-        title: "Trusted & secure",
-        desc: "Login with Internet Identity — no passwords, no personal data stored."
-      }
-    ].map((feat, i) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      motion.div,
-      {
-        initial: { opacity: 0, y: 10 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true },
-        transition: { delay: i * 0.1 },
-        className: "flex flex-col items-start gap-3 p-5 bg-card rounded-lg border border-border",
-        children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "p-2.5 rounded-lg bg-primary/10", children: feat.icon }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "subsection-title", children: feat.title }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm leading-relaxed", children: feat.desc })
-        ]
-      },
-      feat.title
-    )) }) }) })
-  ] });
+function getLowestPrice(product) {
+  if (!product.retailerPrices || product.retailerPrices.length === 0)
+    return null;
+  return product.retailerPrices.reduce(
+    (min, r) => r.price < min.price ? r : min
+  );
+}
+function getHighestPrice(product) {
+  if (!product.retailerPrices || product.retailerPrices.length === 0)
+    return null;
+  return product.retailerPrices.reduce(
+    (max, r) => r.price > max.price ? r : max
+  );
+}
+function formatPrice(price, currency = "INR") {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: 0
+  }).format(price);
 }
 export {
-  Home as default
+  ExternalLink as E,
+  Star as S,
+  getHighestPrice as a,
+  formatPrice as f,
+  getLowestPrice as g,
+  motion as m
 };

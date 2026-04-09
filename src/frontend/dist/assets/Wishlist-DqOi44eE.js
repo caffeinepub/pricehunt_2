@@ -1,8 +1,8 @@
-import { c as createLucideIcon, h as useAuth, j as jsxRuntimeExports, B as Button, L as LogIn, o as useWishlist, H as Heart, u as useNavigate, a as useFeaturedProducts, m as useRemoveFromWishlist, p as ShoppingBag } from "./index-CRLfBM6P.js";
-import { S as Skeleton } from "./skeleton-BFmvI_CN.js";
-import { a as ProductCardCompact } from "./ProductCard-MSIvlkgd.js";
-import { g as getLowestPrice, f as formatPrice } from "./index-Msbyt5b5.js";
-import { A as ArrowRight } from "./arrow-right-Ba6EFPhb.js";
+import { c as createLucideIcon, g as useAuth, j as jsxRuntimeExports, B as Button, L as LogIn, o as useWishlist, H as Heart, u as useNavigate, a as useFeaturedProducts, l as useRemoveFromWishlist, p as ShoppingBag } from "./index-kmUXg3UY.js";
+import { S as Skeleton } from "./skeleton-v9j4WhdD.js";
+import { a as ProductCardCompact } from "./ProductCard-BUPCSatg.js";
+import { m as motion, g as getLowestPrice, f as formatPrice } from "./index-ZFBDMmCJ.js";
+import { A as ArrowRight } from "./arrow-right-FdH5HeXN.js";
 /**
  * @license lucide-react v0.511.0 - ISC
  *
@@ -82,22 +82,41 @@ function WishlistContent() {
     (p) => (wishlist ?? []).some((w) => w.productId === p.id)
   );
   if (isLoading) {
-    return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-3", "data-ocid": "wishlist-loading", children: [1, 2, 3].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-20 rounded-lg" }, i)) });
+    return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-3", "data-ocid": "wishlist-loading", children: [1, 2, 3].map((i) => /* @__PURE__ */ jsxRuntimeExports.jsx(Skeleton, { className: "h-24 rounded-xl" }, i)) });
   }
   if (wishlistProducts.length === 0) {
     return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      "div",
+      motion.div,
       {
-        className: "text-center py-20 bg-card rounded-xl border border-border",
+        initial: { opacity: 0, y: 16 },
+        animate: { opacity: 1, y: 0 },
+        className: "text-center py-20 bg-card rounded-2xl border border-border",
         "data-ocid": "wishlist-empty-state",
         children: [
-          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4", children: /* @__PURE__ */ jsxRuntimeExports.jsx(Heart, { className: "w-8 h-8 text-primary" }) }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "section-title text-xl mb-2", children: "Your wishlist is empty" }),
-          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm mb-6 max-w-xs mx-auto", children: "Save products you love and compare their prices anytime." }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-5",
+              style: {
+                background: "linear-gradient(135deg, oklch(0.52 0.18 152 / 0.12) 0%, oklch(0.52 0.18 152 / 0.06) 100%)",
+                border: "1px solid oklch(0.52 0.18 152 / 0.2)"
+              },
+              children: /* @__PURE__ */ jsxRuntimeExports.jsx(Heart, { className: "w-9 h-9 text-primary" })
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-display text-xl font-bold text-foreground mb-2", children: "Your wishlist is empty" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-muted-foreground text-sm mb-7 max-w-xs mx-auto", children: "Save products you love and track their best prices anytime." }),
           /* @__PURE__ */ jsxRuntimeExports.jsxs(
             Button,
             {
               onClick: () => navigate({ to: "/" }),
+              className: "font-semibold",
+              style: {
+                background: "linear-gradient(135deg, oklch(0.52 0.18 152) 0%, oklch(0.62 0.18 162) 100%)",
+                color: "white",
+                border: "none",
+                boxShadow: "0 2px 12px oklch(0.52 0.18 152 / 0.35)"
+              },
               "data-ocid": "wishlist-start-shopping-btn",
               children: [
                 /* @__PURE__ */ jsxRuntimeExports.jsx(ShoppingBag, { className: "w-4 h-4 mr-2" }),
@@ -110,12 +129,15 @@ function WishlistContent() {
       }
     );
   }
-  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-3", "data-ocid": "wishlist-items", children: wishlistProducts.map((product) => {
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "space-y-3", "data-ocid": "wishlist-items", children: wishlistProducts.map((product, i) => {
     const lowest = getLowestPrice(product);
     return /* @__PURE__ */ jsxRuntimeExports.jsxs(
-      "div",
+      motion.div,
       {
-        className: "flex items-center gap-3 p-4 bg-card rounded-lg border border-border hover:shadow-sm transition-smooth",
+        initial: { opacity: 0, y: 10 },
+        animate: { opacity: 1, y: 0 },
+        transition: { delay: i * 0.06 },
+        className: "flex items-center gap-3 p-3 bg-card rounded-xl border border-border hover:shadow-elevated hover:border-primary/20 transition-smooth",
         "data-ocid": `wishlist-item-${product.id}`,
         children: [
           /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex-1 min-w-0", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
@@ -125,20 +147,27 @@ function WishlistContent() {
               onClick: () => navigate({ to: "/product/$id", params: { id: product.id } })
             }
           ) }),
-          lowest && /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-right flex-shrink-0 ml-2", children: [
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-muted-foreground", children: "Best price" }),
-            /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "price-highlight text-sm", children: formatPrice(lowest.price) }),
-            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[11px] text-muted-foreground", children: [
-              "at ",
-              lowest.name
-            ] })
-          ] }),
+          lowest && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "div",
+            {
+              className: "text-right flex-shrink-0 ml-1 px-3 py-2 rounded-lg",
+              style: { background: "oklch(0.52 0.18 152 / 0.06)" },
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-[10px] text-muted-foreground mb-0.5", children: "Best price" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "font-display font-bold text-sm price-highlight-accent", children: formatPrice(lowest.price) }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-[10px] text-muted-foreground mt-0.5", children: [
+                  "at ",
+                  lowest.name
+                ] })
+              ]
+            }
+          ),
           /* @__PURE__ */ jsxRuntimeExports.jsx(
             Button,
             {
               variant: "ghost",
               size: "icon",
-              className: "flex-shrink-0 text-muted-foreground hover:text-destructive",
+              className: "flex-shrink-0 text-muted-foreground hover:text-destructive hover:bg-destructive/10 rounded-xl",
               onClick: () => removeMutation.mutate(product.id),
               "aria-label": "Remove from wishlist",
               "data-ocid": `wishlist-remove-${product.id}`,
@@ -153,21 +182,40 @@ function WishlistContent() {
 }
 function Wishlist() {
   const { data: wishlist } = useWishlist(true);
-  return /* @__PURE__ */ jsxRuntimeExports.jsx(ProtectedRoute, { children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "container mx-auto px-4 py-8", children: [
-    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center justify-between mb-6", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("h1", { className: "font-display text-2xl font-bold text-foreground flex items-center gap-2", children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx(Heart, { className: "w-6 h-6 text-primary" }),
-        "My Wishlist"
-      ] }),
-      /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-muted-foreground text-sm mt-1", children: [
-        (wishlist == null ? void 0 : wishlist.length) ?? 0,
-        " saved",
-        " ",
-        ((wishlist == null ? void 0 : wishlist.length) ?? 0) === 1 ? "product" : "products"
-      ] })
-    ] }) }),
-    /* @__PURE__ */ jsxRuntimeExports.jsx(WishlistContent, {})
-  ] }) });
+  const count = (wishlist == null ? void 0 : wishlist.length) ?? 0;
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(ProtectedRoute, { children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "div",
+      {
+        className: "border-b border-border",
+        style: {
+          background: "linear-gradient(135deg, oklch(0.97 0.008 260) 0%, oklch(0.975 0.012 152 / 0.2) 100%)"
+        },
+        children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4 py-6", children: /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "flex items-center justify-between", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "div",
+            {
+              className: "w-10 h-10 rounded-xl flex items-center justify-center",
+              style: {
+                background: "linear-gradient(135deg, oklch(0.52 0.18 152 / 0.12) 0%, oklch(0.52 0.18 152 / 0.06) 100%)",
+                border: "1px solid oklch(0.52 0.18 152 / 0.2)"
+              },
+              children: /* @__PURE__ */ jsxRuntimeExports.jsx(Heart, { className: "w-5 h-5 text-primary" })
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h1", { className: "font-display text-2xl font-bold text-foreground", children: "My Wishlist" }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-muted-foreground text-sm", children: [
+              count,
+              " saved ",
+              count === 1 ? "product" : "products"
+            ] })
+          ] })
+        ] }) }) })
+      }
+    ),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "container mx-auto px-4 py-8", children: /* @__PURE__ */ jsxRuntimeExports.jsx(WishlistContent, {}) })
+  ] });
 }
 export {
   Wishlist as default
